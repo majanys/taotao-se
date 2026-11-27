@@ -1,0 +1,14 @@
+---
+// The site mark: a vertical name-seal (印章) reading 向内求, "seek within".
+const { height = 46 } = Astro.props;
+const width = Math.round(height * 0.5);
+---
+<svg class="seal" width={width} height={height} viewBox="0 0 30 60" role="img" aria-label="向内求">
+  <rect x="1" y="1" width="28" height="58" rx="3" fill="var(--seal)" />
+  <rect x="3.2" y="3.2" width="23.6" height="53.6" rx="1.5" fill="none" stroke="#fff" stroke-width="1" opacity=".9" />
+  <g fill="#fff" font-family="'STKaiti','KaiTi','Kaiti SC','BiauKai','Noto Serif SC','Songti SC','SimSun',serif" font-size="15.5" font-weight="700" text-anchor="middle">
+    <text x="15" y="20">向</text>
+    <text x="15" y="36.5">内</text>
+    <text x="15" y="53">求</text>
+  </g>
+</svg>

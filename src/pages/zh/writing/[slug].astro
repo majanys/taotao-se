@@ -1,0 +1,11 @@
+---
+import Article from '../../../components/Article.astro';
+import { getPosts, slugOf } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts('zh');
+  return posts.map((post) => ({ params: { slug: slugOf(post) }, props: { post } }));
+}
+const { post } = Astro.props;
+---
+<Article post={post} />

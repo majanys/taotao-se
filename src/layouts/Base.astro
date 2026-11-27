@@ -1,0 +1,113 @@
+---
+import '../styles/global.css';
+import Seal from '../components/Seal.astro';
+import { SITE } from '../site.config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: 'en' | 'zh';
+  type?: 'website' | 'article';
+  alternates?: { lang: 'en' | 'zh'; href: string }[];
+  jsonld?: Record<string, unknown>[];
+  nav?: string;
+}
+
+const {
+  title,
+  description = SITE.description,
+  lang = 'en',
+  type = 'website',
+  alternates = [],
+  jsonld = [],
+  nav = '',
+} = Astro.props;
+
+const fullTitle = title ? `${title} · ${SITE.name}` : SITE.title;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+
+// Site-wide identity for search engines and AI assistants (GEO).
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${SITE.url}/#person`,
+  name: SITE.fullName,
+  alternateName: SITE.name,
+  url: `${SITE.url}/`,
+  image: `${SITE.url}${SITE.image}`,
+  email: `mailto:${SITE.email}`,
+  alumniOf: SITE.alumniOf.map((n) => ({ '@type': 'CollegeOrUniversity', name: n })),
+  nationality: { '@type': 'Country', name: 'Sweden' },
+  jobTitle: SITE.jobTitle,
+  homeLocation: { '@type': 'Place', name: SITE.location },
+  knowsAbout: SITE.knowsAbout,
+  ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
+};
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  name: SITE.name,
+  url: `${SITE.url}/`,
+  inLanguage: ['en', 'zh-Hans'],
+  author: { '@id': `${SITE.url}/#person` },
+};
+const graph = [person, website, ...jsonld];
+
+const t = lang === 'zh'
+  ? { writing: '文章', cv: '简历', about: '关于', other: 'English', otherHref: '/' }
+  : { writing: 'Writing', cv: 'CV', about: 'About', other: '中文', otherHref: '/zh/' };
+const otherHref = alternates[0]?.href ?? t.otherHref;
+const home = lang === 'zh' ? '/zh/' : '/';
+---
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-Hans' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.fullName} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => (
+      <link rel="alternate" hreflang={a.lang === 'zh' ? 'zh-Hans' : 'en'} href={new URL(a.href, SITE.url).href} />
+    ))}
+    {alternates.length > 0 && <link rel="alternate" hreflang={lang === 'zh' ? 'zh-Hans' : 'en'} href={canonical} />}
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title ?? SITE.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — writing`} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href={home}><Seal />{SITE.name}</a>
+        <nav class="nav" aria-label="Main">
+          <a href={lang === 'zh' ? '/zh/' : '/writing/'} aria-current={nav === 'writing' ? 'page' : undefined}>{t.writing}</a>
+          <a href={lang === 'zh' ? '/zh/cv/' : '/cv/'} aria-current={nav === 'cv' ? 'page' : undefined}>{t.cv}</a>
+          <a href={lang === 'zh' ? '/zh/about/' : '/about/'} aria-current={nav === 'about' ? 'page' : undefined}>{t.about}</a>
+          <a href={otherHref} lang={lang === 'zh' ? 'en' : 'zh-Hans'}>{t.other}</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} {SITE.fullName} · {SITE.location}</span>
+        <span>{lang === 'zh' ? '观点仅代表个人。' : 'Views are my own.'}</span>
+        <div class="links">
+          <a href="/rss.xml">RSS</a>
+          {SITE.sameAs.map((u) => <a href={u} rel="me">{new URL(u).hostname.replace('www.', '')}</a>)}
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

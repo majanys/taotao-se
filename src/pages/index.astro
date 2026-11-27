@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Horizon from '../components/Horizon.astro';
+import PostList from '../components/PostList.astro';
+import { SITE, PILLARS } from '../site.config';
+import { getPosts } from '../lib/posts';
+
+const posts = (await getPosts('en')).slice(0, 6);
+---
+<Base>
+  <section class="wrap hero">
+    <div>
+      <h1>AI transformation, observations, ideas.</h1>
+      <p class="lede">I’m {SITE.fullName} (Taotao). I lead transformation and AI adoption in Sweden: teams, systems and the people who make them work. This is where I think out loud and keep the evidence.</p>
+      <p class="zh" lang="zh-Hans">{SITE.taglineZh}</p>
+    </div>
+    <div class="pic"><Horizon /></div>
+  </section>
+
+  <section class="wrap" aria-label="Topics">
+    <div class="pillars">
+      {Object.entries(PILLARS).map(([key, p]) => (
+        <a class="pillar" href={`/topics/${key}/`}>
+          <span class="zh" lang="zh-Hans">{p.zh}</span>
+          <h3>{p.name}</h3>
+          <p>{p.blurb}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap" style="margin-top:clamp(36px,6vw,64px)" aria-label="Track record">
+    <div class="track">
+      <p><span class="fig">14 years at IKEA.</span> Built a team from 0 to 12, cut a production cycle from six months to two, and took 60+ AI use cases to 300+ colleagues.</p>
+      <a class="btn" href="/cv/">See my CV →</a>
+    </div>
+  </section>
+
+  <section class="band" style="margin-top:clamp(36px,6vw,72px)">
+    <div class="wrap">
+      <div class="sechead"><h2>Latest writing</h2><a href="/writing/">All writing →</a></div>
+      <PostList posts={posts} />
+    </div>
+  </section>
+</Base>

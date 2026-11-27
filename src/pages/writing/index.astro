@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { PILLARS } from '../../site.config';
+import { getPosts } from '../../lib/posts';
+const posts = await getPosts('en');
+---
+<Base title="Writing" description="All writing by Taotao on AI transformation, observations and ideas." nav="writing">
+  <section class="wrap post-head">
+    <h1>Writing</h1>
+    <p class="lede">Everything, newest first. Browse by topic:
+      {Object.entries(PILLARS).map(([k, p], i) => <>{i > 0 && ' · '}<a href={`/topics/${k}/`}>{p.name}</a></>)}
+    </p>
+  </section>
+  <section class="wrap" style="padding-bottom:72px"><PostList posts={posts} /></section>
+</Base>

@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
+import { CV } from '../data/cv';
+
+interface Props { lang: 'en' | 'zh' }
+const { lang } = Astro.props;
+const L = (t: { en: string; zh: string }) => t[lang];
+const zh = lang === 'zh';
+const t = zh
+  ? { title: '简历', lede: '经历、成果与教育背景。想了解我的思考，请看', lede2: '文章', results: '代表性成果', proud: '我最引以为傲的三件事', summary: '职业简介', strengths: '核心优势', how: '我的工作方法', exp: '工作经历', edu: '教育与进修', langs: '语言', interests: '兴趣', contact: '联系我', print: '打印 / 存为 PDF' }
+  : { title: 'CV', lede: 'Experience, results and education. For how I think, read my', lede2: 'writing', results: 'Selected results', proud: 'Three things I am most proud of', summary: 'Professional summary', strengths: 'Core strengths', how: 'How I work', exp: 'Experience', edu: 'Education & development', langs: 'Languages', interests: 'Interests', contact: 'Contact', print: 'Print / save as PDF' };
+
+const page = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: `${SITE.url}${zh ? '/zh/cv/' : '/cv/'}`,
+  inLanguage: zh ? 'zh-Hans' : 'en',
+  mainEntity: { '@id': `${SITE.url}/#person` },
+};
+---
+<Base
+  title={zh ? `${SITE.fullName} · 简历` : `${SITE.fullName} · CV`}
+  description={zh ? 'Ma Tao 的简历：14 年 IKEA 经验，变革、AI 落地与团队建设。' : 'CV of Ma Tao: 14 years at IKEA leading transformation, AI adoption and team building.'}
+  lang={lang}
+  nav="cv"
+  alternates={[{ lang: zh ? 'en' : 'zh', href: zh ? '/cv/' : '/zh/cv/' }]}
+  jsonld={[page]}
+>
+  <header class="wrap cv-head">
+    <img class="cv-photo" src="/ma-tao.jpg" width="400" height="424" alt={zh ? 'Ma Tao 的照片' : 'Portrait of Ma Tao'} />
+    <div>
+      <p class="pill">{SITE.location}</p>
+      <h1>{SITE.fullName}</h1>
+      <p class="lede">{L(CV.intro)}</p>
+      <ul class="cv-contact">
+        <li><a href={`mailto:${CV.contact.email}`}>{CV.contact.email}</a></li>
+        <li><a href={CV.contact.phoneHref}>{CV.contact.phone}</a></li>
+        <li><a href={CV.contact.linkedin} rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="cv-results" aria-label={t.results}>
+    <div class="wrap">
+      <h2>{t.results}</h2>
+      <div class="cv-figs">
+        {CV.results.map((r) => (
+          <div>
+            <p class="fig">{r.n}</p>
+            <p class="figl">{L(r.label)}</p>
+            <p>{L(r.text)}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap band-in">
+    <h2>{t.proud}</h2>
+    <div class="cv-three">
+      {CV.proud.map((p) => (
+        <div><h3>{L(p.title)}</h3><p>{L(p.text)}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap band-in cv-two">
+    <div>
+      <h2>{t.summary}</h2>
+      <ul class="cv-list">{CV.summary.map((s) => <li>{L(s)}</li>)}</ul>
+    </div>
+    <div>
+      <h2>{t.strengths}</h2>
+      <div class="tags">{CV.strengths.map((s) => <span>{L(s)}</span>)}</div>
+      <h2 style="margin-top:40px">{t.how}</h2>
+      <ol class="cv-steps">{CV.method.map((m) => <li>{L(m)}</li>)}</ol>
+    </div>
+  </section>
+
+  <section class="wrap band-in">
+    <h2>{t.exp}</h2>
+    <ol class="cv-exp">
+      {CV.experience.map((e) => (
+        <li>
+          <p class="when">{L(e.dates)}</p>
+          <div>
+            <p class="org">{L(e.org)}</p>
+            <h3>{L(e.role)}</h3>
+            <ul class="cv-list">{e.points.map((p) => <li>{L(p)}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap band-in cv-two">
+    <div>
+      <h2>{t.edu}</h2>
+      <ol class="cv-edu">
+        {CV.education.map((e) => (
+          <li><h3>{L(e.deg)}</h3><p>{L(e.school)}</p><p class="when">{e.years}</p></li>
+        ))}
+      </ol>
+    </div>
+    <div>
+      <h2>{t.langs}</h2>
+      <dl class="facts">{CV.languages.map((l) => <><dt>{L(l.name)}</dt><dd>{L(l.level)}</dd></>)}</dl>
+      <h2 style="margin-top:40px">{t.interests}</h2>
+      <div class="tags">{CV.interests.map((s) => <span>{L(s)}</span>)}</div>
+    </div>
+  </section>
+
+  <section class="wrap band-in" style="padding-bottom:80px">
+    <p class="lede">{t.lede} <a href={zh ? '/zh/' : '/writing/'}>{t.lede2}</a>.</p>
+  </section>
+</Base>

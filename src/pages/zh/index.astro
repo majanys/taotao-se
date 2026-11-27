@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import Horizon from '../../components/Horizon.astro';
+import PostList from '../../components/PostList.astro';
+import { SITE, PILLARS } from '../../site.config';
+import { getPosts } from '../../lib/posts';
+const posts = await getPosts('zh');
+---
+<Base lang="zh" title="中文" description="Taotao 的中文文章：AI 转型、观察与想法。" nav="writing">
+  <section class="wrap hero">
+    <div>
+      <h1>AI 转型、观察与想法。</h1>
+      <p class="lede">我是 {SITE.fullName}（Taotao），在瑞典带领变革与 AI 落地：团队、系统，以及让它们运转起来的人。这里记录我的思考，也留下证据。</p>
+      <p class="zh">{SITE.taglineZh}</p>
+    </div>
+    <div class="pic"><Horizon /></div>
+  </section>
+  <section class="wrap" aria-label="栏目">
+    <div class="pillars">
+      {Object.entries(PILLARS).map(([key, p]) => (
+        <a class="pillar" href={`/topics/${key}/`}>
+          <span class="zh">{p.name}</span>
+          <h3>{p.zh}</h3>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="wrap" style="margin-top:clamp(36px,6vw,64px)" aria-label="履历">
+    <div class="track">
+      <p><span class="fig">在 IKEA 工作 14 年。</span>从零组建 12 人团队，把生产周期从六个月缩短到两个月，把 60 多个 AI 用例推广到 300 多名同事。</p>
+      <a class="btn" href="/zh/cv/">查看简历 →</a>
+    </div>
+  </section>
+
+  <section class="band" style="margin-top:clamp(36px,6vw,72px)">
+    <div class="wrap">
+      <div class="sechead"><h2>全部中文文章</h2></div>
+      <PostList posts={posts} empty="第一篇正在路上。" />
+    </div>
+  </section>
+</Base>

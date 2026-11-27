@@ -1,0 +1,39 @@
+---
+// Topic hubs: one evergreen page per pillar, collecting every piece in it
+// (the "Wikipedia" side of the site). Add more text here as a topic matures.
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { SITE, PILLARS, type PillarKey } from '../../site.config';
+import { getPosts } from '../../lib/posts';
+
+export function getStaticPaths() {
+  return Object.keys(PILLARS).map((pillar) => ({ params: { pillar } }));
+}
+const key = Astro.params.pillar as PillarKey;
+const p = PILLARS[key];
+const all = await getPosts();
+const en = all.filter((x) => x.data.pillar === key && x.id.startsWith('en/'));
+const zh = all.filter((x) => x.data.pillar === key && x.id.startsWith('zh/'));
+const page = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: p.name,
+  description: p.blurb,
+  url: `${SITE.url}/topics/${key}/`,
+  author: { '@id': `${SITE.url}/#person` },
+};
+---
+<Base title={p.name} description={p.blurb} jsonld={[page]} nav="writing">
+  <section class="wrap post-head read">
+    <span class="pill" lang="zh-Hans">{p.zh}</span>
+    <h1>{p.name}</h1>
+    <p class="lede">{p.blurb}</p>
+  </section>
+  <section class="wrap"><PostList posts={en} /></section>
+  {zh.length > 0 && (
+    <section class="band" style="margin-top:48px" lang="zh-Hans">
+      <div class="wrap"><h2>中文</h2><PostList posts={zh} /></div>
+    </section>
+  )}
+  <div style="height:64px"></div>
+</Base>

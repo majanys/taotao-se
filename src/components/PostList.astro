@@ -1,0 +1,22 @@
+---
+import { urlOf, fmtDate, iso, langOf, type Post } from '../lib/posts';
+interface Props { posts: Post[]; empty?: string }
+const { posts, empty = 'Nothing here yet. The first notes are on their way.' } = Astro.props;
+---
+{posts.length === 0 ? (
+  <p class="lede">{empty}</p>
+) : (
+  <ul class="list">
+    {posts.map((p) => (
+      <li>
+        <a class="item" href={urlOf(p)}>
+          <time datetime={iso(p.data.pubDate)}>{fmtDate(p.data.pubDate, langOf(p))}</time>
+          <div>
+            <h3>{p.data.title}</h3>
+            <p>{p.data.description}</p>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}

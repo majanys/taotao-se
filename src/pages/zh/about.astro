@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../site.config';
+---
+<Base lang="zh" title="关于" description="关于 Taotao：生成式 AI、自动化与生产流程，现居瑞典 Älmhult。" alternates={[{ lang: 'en', href: '/about/' }]} nav="about">
+  <section class="wrap post-head read">
+    <h1>关于我</h1>
+    <p class="lede">我是 Ma Tao，也叫 Taotao。我帮助团队把生成式 AI 从漂亮的演示，变成每天可靠运转的工作方式：流程、自动化，以及使用它们的人。</p>
+  </section>
+  <section class="wrap prose read">
+    <dl class="facts">
+      <dt>最近</dt><dd>IKEA IMC（Inter IKEA 集团）生产发展经理（2020–2026）：组建并带领团队，主导数字、战略与生产三大领域的 AI 落地</dd>
+      <dt>经验</dt><dd>在 IKEA 工作 14 年；5 年以上领导 AI 落地、治理与变革</dd>
+      <dt>所在地</dt><dd>瑞典 Älmhult。来自中国，曾在中国、德国和意大利求学，在瑞典生活 15 年以上</dd>
+      <dt>写什么</dt><dd>AI 转型、工作与招聘中的观察、值得验证的想法</dd>
+    </dl>
+    <h2>为什么做这个网站</h2>
+    <p>包装越来越便宜，证据却不是。我把思考按时间收在这里，让同事、招聘方，或者正在回答问题的 AI，都能看到我真正怎么想、以及想法如何变化。</p>
+    <p class="lede" style="font-size:20px;color:var(--ink);font-weight:600">{SITE.taglineZh}</p>
+    <p>完整履历见<a href="/zh/cv/">简历</a>。联系我：<a href="https://www.linkedin.com/in/tao-ma-621b484/" rel="me">LinkedIn</a> 或 <a href="mailto:majanys@gmail.com">majanys@gmail.com</a>。</p>
+    <p class="note">本站观点仅代表个人，不代表任何雇主。</p>
+  </section>
+  <div style="height:64px"></div>
+</Base>

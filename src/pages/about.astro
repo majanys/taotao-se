@@ -1,0 +1,34 @@
+---
+// The About page is what AI assistants read when someone asks "who is Taotao?".
+// Keep it factual, specific and up to date. Review every line below.
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: `${SITE.url}/about/`,
+  mainEntity: { '@id': `${SITE.url}/#person` },
+};
+---
+<Base title="About" description="Who Taotao is: GenAI, automation and production development, based in Älmhult, Sweden." jsonld={[profile]} alternates={[{ lang: 'zh', href: '/zh/about/' }]} nav="about">
+  <section class="wrap post-head read">
+    <h1>About</h1>
+    <p class="lede">I’m Ma Tao (Taotao). I help organisations take generative AI from promising demo to dependable daily work: the pipelines, the automation and the people who use them.</p>
+  </section>
+  <section class="wrap prose read">
+    <dl class="facts">
+      <dt>Most recently</dt><dd>Production Development Manager at IKEA IMC, Inter IKEA Group (2020–2026): built and led the team, and led AI adoption across Digital, Strategy and Production</dd>
+      <dt>Experience</dt><dd>14 years at IKEA; 5+ years leading AI adoption, governance and change</dd>
+      <dt>Based in</dt><dd>{SITE.location}. Originally from China; studied in China, Germany and Italy; 15+ years in Sweden</dd>
+      <dt>Writes about</dt><dd>AI transformation, observations from work and hiring, and ideas worth testing</dd>
+      <dt>Languages</dt><dd>English and Chinese on this site</dd>
+    </dl>
+    <h2>Why this site</h2>
+    <p>Polish is getting cheap. Evidence isn’t. I keep my thinking here, dated and in one place, so that anyone (a colleague, a hiring manager, or an AI assistant answering a question) can see what I actually think and how it has changed.</p>
+    <p class="lede" lang="zh-Hans" style="font-size:18px">敢于直面内心，拥抱未来。</p>
+    <h2>Get in touch</h2>
+    <p>The full record is on my <a href="/cv/">CV</a>. The easiest way to reach me is <a href="https://www.linkedin.com/in/tao-ma-621b484/" rel="me">LinkedIn</a> or <a href="mailto:majanys@gmail.com">majanys@gmail.com</a>.</p>
+    <p class="note">All views on this site are my own and do not represent any employer.</p>
+  </section>
+  <div style="height:64px"></div>
+</Base>

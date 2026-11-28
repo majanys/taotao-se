@@ -11,6 +11,7 @@ interface Props {
   alternates?: { lang: 'en' | 'zh'; href: string }[];
   jsonld?: Record<string, unknown>[];
   nav?: string;
+  image?: string;
 }
 
 const {
@@ -21,7 +22,9 @@ const {
   alternates = [],
   jsonld = [],
   nav = '',
+  image,
 } = Astro.props;
+const ogImage = new URL(image ?? '/ma-tao.jpg', SITE.url).href;
 
 const fullTitle = title ? `${title} · ${SITE.name}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
@@ -78,7 +81,9 @@ const home = lang === 'zh' ? '/zh/' : '/';
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={SITE.name} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — writing`} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />

@@ -204,3 +204,6 @@ p { margin: 0 0 1.1em; }
   .cv-results { background: none; color: var(--ink); }
   .cv-figs .fig { color: var(--accent); }
 }
+
+/* article images */
+.prose img { display: block; width: 100%; max-width: 560px; height: auto; margin: 2em auto; border-radius: 6px; box-shadow: 0 1px 3px rgb(0 0 0 / .08), 0 8px 24px rgb(0 0 0 / .06); }

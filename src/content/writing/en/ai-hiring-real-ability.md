@@ -4,12 +4,15 @@ description: "When polish becomes cheap, evidence becomes valuable. What the 202
 pubDate: 2026-11-27
 pillar: observations
 tags: [AI in hiring, skills-first hiring, Sweden, Denmark, future of work]
+image: /images/ai-hiring-evidence.jpg
 translationKey: ai-hiring-real-ability
 ---
 
 AI is changing both ends of hiring at once. Candidates can now produce a complete, polished application in minutes. Recruiters increasingly use AI to source, screen and assess. So the real question is no longer *who used AI*. It is this:
 
 > When polish becomes easy, how do we see real ability, accurately and fairly?
+
+![A recruiter facing a tower of AI-screened CVs, while a notebook of documented work steps lies open on the desk](/images/ai-hiring-evidence.jpg)
 
 I’ve spent about five years putting generative AI into production work. One lesson carries straight over to hiring: a polished output tells you very little about the process behind it. What I trust is work I can inspect.
 

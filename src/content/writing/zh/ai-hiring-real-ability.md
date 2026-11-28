@@ -4,12 +4,15 @@ description: "当包装变得容易，证据就变得珍贵。2025–26 年的�
 pubDate: 2026-11-27
 pillar: observations
 tags: [AI 招聘, 技能优先, 瑞典, 丹麦, 未来工作]
+image: /images/ai-hiring-evidence.jpg
 translationKey: ai-hiring-real-ability
 ---
 
 AI 正在同时改变招聘的两端：候选人更容易写出完整、漂亮的申请材料；招聘团队也更常用 AI 搜寻、筛选和评估人才。真正的问题已经不只是"谁用了 AI"，而是：
 
 > 当包装变容易，我们怎样更准确、更公平地识别能力？
+
+![招聘人员面对一摞经 AI 筛选的简历，桌上摊开着一本记录工作步骤的笔记本](/images/ai-hiring-evidence.jpg)
 
 我做了大约五年的生成式 AI 生产落地。有一条经验可以直接搬到招聘上：一个漂亮的结果，几乎说明不了它背后的过程。我真正信任的，是可以被检验的工作。
 

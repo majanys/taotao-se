@@ -30,6 +30,7 @@ const article = {
   articleSection: pillar.name,
   keywords: d.tags.join(', '),
   isPartOf: { '@id': `${SITE.url}/#website` },
+  ...(d.image ? { image: new URL(d.image, SITE.url).href } : {}),
   ...(other ? { workTranslation: { '@type': 'Article', url: new URL(urlOf(other), SITE.url).href } } : {}),
 };
 const crumbs = {
@@ -52,6 +53,7 @@ const h2s = headings.filter((h) => h.depth === 2);
   lang={lang}
   type="article"
   nav="writing"
+  image={d.image}
   alternates={other ? [{ lang: langOf(other), href: urlOf(other) }] : []}
   jsonld={[article, crumbs]}
 >

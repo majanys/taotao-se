@@ -15,6 +15,9 @@ const writing = defineCollection({
     tags: z.array(z.string()).default([]),
     // Same key in the EN and ZH file links the two versions (hreflang).
     // 中英文版本用同一个 translationKey 互相关联。
+    // Image shown when the link is shared (LinkedIn, etc.). Path under /public.
+    // 分享链接时显示的预览图，放在 public/ 下。
+    image: z.string().optional(),
     translationKey: z.string().optional(),
     draft: z.boolean().default(false),
   }),

@@ -8,8 +8,8 @@ const { lang } = Astro.props;
 const L = (t: { en: string; zh: string }) => t[lang];
 const zh = lang === 'zh';
 const t = zh
-  ? { title: '简历', lede: '经历、成果与教育背景。想了解我的思考，请看', lede2: '文章', results: '代表性成果', proud: '我最引以为傲的三件事', summary: '职业简介', strengths: '核心优势', how: '我的工作方法', exp: '工作经历', edu: '教育与进修', langs: '语言', interests: '兴趣', contact: '联系我', print: '打印 / 存为 PDF' }
-  : { title: 'CV', lede: 'Experience, results and education. For how I think, read my', lede2: 'writing', results: 'Selected results', proud: 'Three things I am most proud of', summary: 'Professional summary', strengths: 'Core strengths', how: 'How I work', exp: 'Experience', edu: 'Education & development', langs: 'Languages', interests: 'Interests', contact: 'Contact', print: 'Print / save as PDF' };
+  ? { title: '简历', lede: '经历、成果与教育背景。想了解我的思考，请看', lede2: '文章', results: '代表性成果', proud: '我最引以为傲的三件事', summary: '职业简介', strengths: '核心优势', how: '我的工作方法', exp: '工作经历', edu: '教育与进修', langs: '语言', interests: '兴趣', contact: '联系我', print: '下载 PDF 简历' }
+  : { title: 'CV', lede: 'Experience, results and education. For how I think, read my', lede2: 'writing', results: 'Selected results', proud: 'Three things I am most proud of', summary: 'Professional summary', strengths: 'Core strengths', how: 'How I work', exp: 'Experience', edu: 'Education & development', langs: 'Languages', interests: 'Interests', contact: 'Contact', print: 'Download CV (PDF)' };
 
 const page = {
   '@context': 'https://schema.org',
@@ -21,14 +21,14 @@ const page = {
 ---
 <Base
   title={zh ? `${SITE.fullName} · 简历` : `${SITE.fullName} · CV`}
-  description={zh ? 'Ma Tao 的简历：14 年 IKEA 经验，变革、AI 落地与团队建设。' : 'CV of Ma Tao: 14 years at IKEA leading transformation, AI adoption and team building.'}
+  description={zh ? 'Tao Ma 的简历：14 年 IKEA 经验，变革、AI 落地与团队建设。' : 'CV of Tao Ma: 14 years at IKEA leading transformation, AI adoption and team building.'}
   lang={lang}
   nav="cv"
   alternates={[{ lang: zh ? 'en' : 'zh', href: zh ? '/cv/' : '/zh/cv/' }]}
   jsonld={[page]}
 >
   <header class="wrap cv-head">
-    <img class="cv-photo" src="/ma-tao.jpg" width="400" height="424" alt={zh ? 'Ma Tao 的照片' : 'Portrait of Ma Tao'} />
+    <img class="cv-photo" src="/ma-tao.jpg" width="400" height="424" alt={zh ? 'Tao Ma 的照片' : 'Portrait of Tao Ma'} />
     <div>
       <p class="pill">{SITE.location}</p>
       <h1>{SITE.fullName}</h1>
@@ -38,6 +38,7 @@ const page = {
         <li><a href={CV.contact.phoneHref}>{CV.contact.phone}</a></li>
         <li><a href={CV.contact.linkedin} rel="me">LinkedIn</a></li>
       </ul>
+      <p class="cv-download"><a class="btn" href="/Tao_Ma_CV.pdf" download="Tao_Ma_CV.pdf">↓ {t.print}</a></p>
     </div>
   </header>
 

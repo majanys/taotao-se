@@ -5,11 +5,11 @@
 
 export const SITE = {
   name: 'Taotao',
-  fullName: 'Ma Tao',
+  fullName: 'Tao Ma',
   url: 'https://taotao.se',
   title: 'Taotao — AI transformation, observations, ideas',
   description:
-    'Notes on AI transformation, observations and ideas by Ma Tao (Taotao), a transformation and AI programme leader based in Älmhult, Sweden.',
+    'Notes on AI transformation, observations and ideas by Tao Ma (Taotao), a transformation and AI programme leader based in Älmhult, Sweden.',
   tagline: 'Face inward. Embrace what comes next.',
   taglineZh: '敢于直面内心，拥抱未来。',
   location: 'Älmhult, Sweden',

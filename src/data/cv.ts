@@ -41,7 +41,7 @@ export const CV = {
     { en: '14 years at IKEA (Inter IKEA Group), from 3D coordination to leading development and AI transformation', zh: '在 IKEA（Inter IKEA 集团）工作 14 年，从 3D 协调做到发展与 AI 转型的负责人' },
     { en: '10+ years leading complex projects and development initiatives', zh: '10 年以上领导复杂项目和发展计划的经验' },
     { en: '7+ years of line management and organisational development', zh: '7 年以上直线管理与组织发展经验' },
-    { en: 'Around five years of hands-on work with generative AI, leading AI adoption, governance and change', zh: '约五年生成式 AI 实践经验，负责 AI 落地、治理与变革管理' },
+    { en: 'More than four years of hands-on work with generative AI (since 2022), leading AI adoption, governance and change', zh: '四年多生成式 AI 实践经验（自 2022 年起），负责 AI 落地、治理与变革管理' },
     { en: '10 years as business owner for external suppliers and partners, together with Procurement and Legal', zh: '10 年担任外部供应商与合作伙伴的业务负责人，与采购和法务部门合作' },
     { en: 'International background: studies in China, Germany and Italy; 15+ years living and working in Sweden', zh: '国际背景：在中国、德国和意大利求学；在瑞典生活工作 15 年以上' },
     { en: 'Swedish citizen, committed to lifelong learning; PMP exam booked for 7 December 2026', zh: '瑞典公民，坚持终身学习；PMP 考试定于 2026 年 12 月 7 日' },

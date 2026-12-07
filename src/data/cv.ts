@@ -44,7 +44,7 @@ export const CV = {
     { en: 'More than four years of hands-on work with generative AI (since 2022), leading AI adoption, governance and change', zh: '四年多生成式 AI 实践经验（自 2022 年起），负责 AI 落地、治理与变革管理' },
     { en: '10 years as business owner for external suppliers and partners, together with Procurement and Legal', zh: '10 年担任外部供应商与合作伙伴的业务负责人，与采购和法务部门合作' },
     { en: 'International background: studies in China, Germany and Italy; 15+ years living and working in Sweden', zh: '国际背景：在中国、德国和意大利求学；在瑞典生活工作 15 年以上' },
-    { en: 'Swedish citizen, committed to lifelong learning; PMP exam booked for 7 December 2026', zh: '瑞典公民，坚持终身学习；PMP 考试定于 2026 年 12 月 7 日' },
+    { en: 'Swedish citizen, PMP certified (PMI, December 2026), committed to lifelong learning', zh: '瑞典公民，PMP 认证（PMI，2026 年 12 月），坚持终身学习' },
   ] as T[],
 
   strengths: [
@@ -128,7 +128,7 @@ export const CV = {
     { deg: { en: 'Master’s coursework, International Migration & Ethnic Relations', zh: '国际移民与族群关系硕士课程' },
       school: { en: 'Malmö University · Sweden. In parallel: Swedish for Immigrants (SFI) A–D completed', zh: '马尔默大学 · 瑞典。同期完成瑞典语 SFI A–D' }, years: '2010 – 2011' },
     { deg: { en: 'PMP · Swedish studies', zh: 'PMP · 瑞典语进修' },
-      school: { en: 'PMP application approved by PMI; exam booked for 7 December 2026. Methods: PRINCE2, Agile, Lean, OKR. Swedish at Komvux, ongoing', zh: 'PMP 申请已获 PMI 批准，考试定于 2026 年 12 月 7 日。方法：PRINCE2、敏捷、精益、OKR。在 Komvux 持续学习瑞典语' }, years: '2026 –' },
+      school: { en: 'Project Management Professional (PMP), PMI – certified December 2026. Methods: PRINCE2, Agile, Lean, OKR. Swedish at Komvux, ongoing', zh: 'PMI 项目管理专业人士（PMP）认证，2026 年 12 月。方法：PRINCE2、敏捷、精益、OKR。在 Komvux 持续学习瑞典语' }, years: '2026 –' },
   ],
 
   languages: [

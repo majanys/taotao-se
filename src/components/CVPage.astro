@@ -8,8 +8,8 @@ const { lang } = Astro.props;
 const L = (t: { en: string; zh: string }) => t[lang];
 const zh = lang === 'zh';
 const t = zh
-  ? { title: '简历', lede: '经历、成果与教育背景。想了解我的思考，请看', lede2: '文章', results: '代表性成果', proud: '我最引以为傲的三件事', summary: '职业简介', strengths: '核心优势', how: '我的工作方法', exp: '工作经历', edu: '教育与进修', langs: '语言', interests: '兴趣', contact: '联系我', print: '下载 PDF 简历' }
-  : { title: 'CV', lede: 'Experience, results and education. For how I think, read my', lede2: 'writing', results: 'Selected results', proud: 'Three things I am most proud of', summary: 'Professional summary', strengths: 'Core strengths', how: 'How I work', exp: 'Experience', edu: 'Education & development', langs: 'Languages', interests: 'Interests', contact: 'Contact', print: 'Download CV (PDF)' };
+  ? { title: '简历', lede: '经历、成果与教育背景。想了解我的思考，请看', lede2: '文章', results: '代表性成果', proud: '我最引以为傲的三件事', summary: '职业简介', strengths: '核心优势', how: '我的工作方法', exp: '工作经历', edu: '教育与进修', cert: '专业认证', certBody: 'PMI 项目管理专业人士（PMP）', certMeta: '证书编号 4578535 · 2026 年 12 月 7 日获得 · 有效期至 2029 年 12 月 7 日', certPdf: '查看证书（PDF）', certVerify: '在 PMI 官方认证名录中验证', langs: '语言', interests: '兴趣', contact: '联系我', print: '下载 PDF 简历' }
+  : { title: 'CV', lede: 'Experience, results and education. For how I think, read my', lede2: 'writing', results: 'Selected results', proud: 'Three things I am most proud of', summary: 'Professional summary', strengths: 'Core strengths', how: 'How I work', exp: 'Experience', edu: 'Education & development', cert: 'Certification', certBody: 'Project Management Professional (PMP), Project Management Institute', certMeta: 'Certification no. 4578535 · Granted 7 December 2026 · Valid until 7 December 2029', certPdf: 'View certificate (PDF)', certVerify: 'Verify in the PMI Certification Registry', langs: 'Languages', interests: 'Interests', contact: 'Contact', print: 'Download CV (PDF)' };
 
 const page = {
   '@context': 'https://schema.org',
@@ -109,6 +109,19 @@ const page = {
       <dl class="facts">{CV.languages.map((l) => <><dt>{L(l.name)}</dt><dd>{L(l.level)}</dd></>)}</dl>
       <h2 style="margin-top:40px">{t.interests}</h2>
       <div class="tags">{CV.interests.map((s) => <span>{L(s)}</span>)}</div>
+    </div>
+  </section>
+
+  <section class="wrap band-in cv-cert">
+    <h2>{t.cert}</h2>
+    <div class="cert-card">
+      <a class="cert-img" href="/certificates/Tao_Ma_PMP_Certificate.pdf"><img src="/certificates/pmp-certificate.webp" width="1210" height="935" loading="lazy" alt="PMP certificate issued by the Project Management Institute to Tao Ma, 7 December 2026" /></a>
+      <div>
+        <h3>PMP®</h3>
+        <p>{t.certBody}</p>
+        <p class="when">{t.certMeta}</p>
+        <p class="cert-links"><a href="/certificates/Tao_Ma_PMP_Certificate.pdf">{t.certPdf}</a> · <a href="https://www.pmi.org/certifications/certification-resources/registry">{t.certVerify}</a></p>
+      </div>
     </div>
   </section>
 

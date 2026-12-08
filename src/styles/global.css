@@ -208,3 +208,11 @@ p { margin: 0 0 1.1em; }
 
 /* article images */
 .prose img { display: block; width: 100%; max-width: 560px; height: auto; margin: 2em auto; border-radius: 6px; box-shadow: 0 1px 3px rgb(0 0 0 / .08), 0 8px 24px rgb(0 0 0 / .06); }
+
+.cv-cert .cert-card { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 28px; align-items: center; border-top: 2px solid var(--ink); padding-top: 20px; }
+.cv-cert .cert-img img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.cv-cert h3 { margin: 0 0 4px; font-size: 18px; }
+.cv-cert p { margin: 0 0 6px; font-size: 15px; }
+.cv-cert .when { font-size: 14px; color: var(--muted); }
+.cv-cert .cert-links { margin-top: 10px; }
+@media (max-width: 640px) { .cv-cert .cert-card { grid-template-columns: 1fr; } }

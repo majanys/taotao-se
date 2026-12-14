@@ -9,6 +9,8 @@ translationKey: working-with-ai-58-companies
 
 Most AI adoption reports are surveys of intentions. [Working with AI](https://www.anthropic.com/research/working-with-ai), published by Anthropic's economics team on 23 November 2026, is different. The researchers spoke to people inside 58 companies and asked what actually happened when AI met real workflows, budgets and egos.
 
+**Original report:** [https://www.anthropic.com/research/working-with-ai](https://www.anthropic.com/research/working-with-ai)
+
 Their clearest message:
 
 > The biggest AI returns don't come from buying licences. They come from redesigning work around the tool.
@@ -107,4 +109,4 @@ The question is no longer whether to use AI. It's whether we keep running electr
 
 *Which of the three strategies does your organisation follow today, and where is your real bottleneck?*
 
-**Source:** Nathan Wilmers, Maxim Massenkoff and Peter McCrory, [Working with AI](https://www.anthropic.com/research/working-with-ai), Anthropic, 23 November 2026.
+**Source:** Nathan Wilmers, Maxim Massenkoff and Peter McCrory, [Working with AI](https://www.anthropic.com/research/working-with-ai), Anthropic, 23 November 2026. [https://www.anthropic.com/research/working-with-ai](https://www.anthropic.com/research/working-with-ai)

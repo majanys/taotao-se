@@ -9,6 +9,8 @@ translationKey: working-with-ai-58-companies
 
 大多数 AI 落地报告调查的是"打算怎么做"。Anthropic 经济研究团队 2026 年 11 月 23 日发布的 [Working with AI](https://www.anthropic.com/research/working-with-ai) 不一样：研究人员走进 58 家公司，问的是 AI 真正碰上工作流程、预算和人的时候，到底发生了什么。
 
+**报告原文：** [https://www.anthropic.com/research/working-with-ai](https://www.anthropic.com/research/working-with-ai)
+
 最清楚的一条结论：
 
 > AI 最大的回报不是来自买账号，而是来自围绕工具重新设计工作。
@@ -107,4 +109,4 @@ Nathan Wilmers、Maxim Massenkoff 和 Peter McCrory 对 **58 家美国公司做�
 
 *你的组织现在走的是哪条路径？真正的瓶颈在哪里？*
 
-**来源：** Nathan Wilmers、Maxim Massenkoff、Peter McCrory，[Working with AI](https://www.anthropic.com/research/working-with-ai)，Anthropic，2026 年 11 月 23 日。
+**来源：** Nathan Wilmers、Maxim Massenkoff、Peter McCrory，[Working with AI](https://www.anthropic.com/research/working-with-ai)，Anthropic，2026 年 11 月 23 日。[https://www.anthropic.com/research/working-with-ai](https://www.anthropic.com/research/working-with-ai)

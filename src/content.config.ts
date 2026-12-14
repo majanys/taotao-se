@@ -19,6 +19,13 @@ const writing = defineCollection({
     // 分享链接时显示的预览图，放在 public/ 下。
     image: z.string().optional(),
     translationKey: z.string().optional(),
+    // Optional GEO extras. faq → FAQPage schema (keep the same Q&A visible in the body).
+    // sources → Article "citation". video → YouTube URL, embedded at the top + VideoObject schema.
+    // 可选：faq 生成 FAQPage 结构化数据；sources 生成引用；video 填 YouTube 链接即自动嵌入视频。
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    sources: z.array(z.object({ name: z.string(), url: z.string().url() })).default([]),
+    video: z.string().url().optional(),
+    videoTitle: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });

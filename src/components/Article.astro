@@ -32,7 +32,32 @@ const article = {
   isPartOf: { '@id': `${SITE.url}/#website` },
   ...(d.image ? { image: new URL(d.image, SITE.url).href } : {}),
   ...(other ? { workTranslation: { '@type': 'Article', url: new URL(urlOf(other), SITE.url).href } } : {}),
+  ...(d.sources.length ? { citation: d.sources.map((s) => ({ '@type': 'CreativeWork', name: s.name, url: s.url })) } : {}),
 };
+// FAQ schema: short, self-contained answers that AI assistants can quote.
+const faq = d.faq.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    }
+  : null;
+// Video: embed + VideoObject when a YouTube URL is set in frontmatter.
+const ytId = d.video ? (d.video.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/) ?? [])[1] : undefined;
+const video = ytId
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: d.videoTitle ?? d.title,
+      description: d.description,
+      thumbnailUrl: `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`,
+      uploadDate: iso(d.pubDate),
+      embedUrl: `https://www.youtube-nocookie.com/embed/${ytId}`,
+      contentUrl: d.video,
+      inLanguage: lang === 'zh' ? 'zh-Hans' : 'en',
+      author: { '@id': `${SITE.url}/#person` },
+    }
+  : null;
 const crumbs = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -55,7 +80,7 @@ const h2s = headings.filter((h) => h.depth === 2);
   nav="writing"
   image={d.image}
   alternates={other ? [{ lang: langOf(other), href: urlOf(other) }] : []}
-  jsonld={[article, crumbs]}
+  jsonld={[article, crumbs, ...(faq ? [faq] : []), ...(video ? [video] : [])]}
 >
   <article class="wrap">
     <header class="post-head read">
@@ -70,6 +95,18 @@ const h2s = headings.filter((h) => h.depth === 2);
         {other && <a href={urlOf(other)} lang={lang === 'zh' ? 'en' : 'zh-Hans'}>{t.other}</a>}
       </div>
     </header>
+    {ytId && (
+      <div class="read" style="position:relative;padding-top:56.25%;margin:0 auto 32px;">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${ytId}`}
+          title={d.videoTitle ?? d.title}
+          loading="lazy"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px;"
+        ></iframe>
+      </div>
+    )}
     <div class="prose read">
       <Content />
     </div>

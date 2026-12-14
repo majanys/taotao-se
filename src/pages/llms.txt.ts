@@ -28,6 +28,7 @@ export async function GET() {
     ...posts.filter((p) => langOf(p) === 'zh').map(line),
     '',
     '## Optional',
+    `- [Full text of all articles](${abs('/llms-full.txt')})`,
     `- [RSS feed](${abs('/rss.xml')})`,
     `- [Sitemap](${abs('/sitemap-index.xml')})`,
     '',

@@ -5,6 +5,8 @@ pubDate: 2026-12-14
 pillar: ai-transformation
 tags: [AI 落地, 欧洲, 瑞典, 北欧, AI 回报, 组织变革, 汉斯·罗斯林]
 translationKey: europe-ai-behind-half-right
+video: "https://www.youtube.com/watch?v=vh6u9te3-0E"
+videoTitle: "欧洲AI落后？"
 image: /images/europe-ai-pair-zh.jpg
 faq:
   - q: "欧洲的 AI 应用落后了吗？"

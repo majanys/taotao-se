@@ -5,6 +5,8 @@ pubDate: 2026-12-14
 pillar: ai-transformation
 tags: [AI adoption, Europe, Sweden, Nordics, AI ROI, organisational change, Hans Rosling]
 translationKey: europe-ai-behind-half-right
+video: "https://www.youtube.com/watch?v=zEQgyH8e4hA"
+videoTitle: "Is Europe behind on AI EN?"
 image: /images/europe-ai-pair-en.jpg
 faq:
   - q: "Is Europe behind on AI adoption?"

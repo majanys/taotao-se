@@ -5,6 +5,8 @@ pubDate: 2026-12-14
 pillar: ai-transformation
 tags: [AI 回报, AI 高绩效公司, 流程重新设计, 领导力, 麦肯锡, 波士顿咨询, AI 转型]
 translationKey: ai-six-percent-what-they-do-right
+video: "https://www.youtube.com/watch?v=I1ixZkqsJSM"
+videoTitle: "那6%做对了什么"
 image: /images/six-percent-redesign-zh.jpg
 faq:
   - q: "靠 AI 赚到钱的公司，做对了什么？"

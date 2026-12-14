@@ -5,6 +5,8 @@ pubDate: 2026-12-14
 pillar: ai-transformation
 tags: [AI ROI, AI high performers, workflow redesign, leadership, McKinsey, BCG, AI transformation]
 translationKey: ai-six-percent-what-they-do-right
+video: "https://www.youtube.com/watch?v=CtLrQqcTVSA"
+videoTitle: "The 6% enterprises which can earn from AI"
 image: /images/six-percent-redesign-en.jpg
 faq:
   - q: "What do companies that make money from AI do differently?"

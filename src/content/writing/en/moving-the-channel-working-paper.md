@@ -11,6 +11,8 @@ translationKey: moving-the-channel-working-paper
 **Working paper · Draft towards a doctoral research proposal · December 2026**
 Tao Ma · Älmhult, Sweden
 
+<p class="pdf-dl"><strong>Download PDF:</strong> <a href="/pdf/moving-the-channel-working-paper.pdf">English</a></p>
+
 *This paper develops, in academic form, the change-leadership model and research agenda first sketched in Sections 9–10 of the essay [“Body, Consciousness and Soul: The Cosmology of a Vortex”](/writing/body-consciousness-soul-2026/). It is a draft for discussion. Comments are very welcome.*
 
 ---
@@ -272,4 +274,6 @@ Most organisations are treating AI as a question of tools and use cases. This pa
 - Weick, K. E., & Quinn, R. E. (1999). Organizational change and development. *Annual Review of Psychology, 50*, 361–386.
 - Wessel, L., Baiyere, A., Ologeanu-Taddei, R., Cha, J., & Blegind Jensen, T. (2021). Unpacking the difference between digital transformation and IT-enabled organizational transformation. *Journal of the Association for Information Systems, 22*(1), 102–129.
 
-*Draft working paper. Citations to be checked against the original sources before formal submission.*
+<p class="note"><small>(Note to myself: references compiled from my own knowledge; check volumes and page numbers against the original sources before formal submission.)</small></p>
+
+<p class="pdf-dl"><strong>Download PDF:</strong> <a href="/pdf/moving-the-channel-working-paper.pdf">English</a></p>

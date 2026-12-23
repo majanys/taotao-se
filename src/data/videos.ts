@@ -54,6 +54,11 @@ export const SERIES = {
 
 export const VIDEOS: Video[] = [
   {
+    id: 'olof-palme', series: 'sweden', lang: 'zh',
+    title: 'Swedish Prime Minister Olof Palme',
+    date: '2026-12-12', duration: '4:09', youtube: 'pMTgWBNQTko',
+  },
+  {
     id: 'lucia-2026', series: 'sweden', lang: 'zh',
     title: 'Sweden Santa Lucia 2026',
     date: '2026-12-12', duration: '4:21', youtube: '9nqhj3_nX2M',

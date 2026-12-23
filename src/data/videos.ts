@@ -54,6 +54,11 @@ export const SERIES = {
 
 export const VIDEOS: Video[] = [
   {
+    id: 'nobel-2026', series: 'sweden', lang: 'zh',
+    title: 'Nobel Prize 2026: ceremony and banquet',
+    date: '2026-12-11', duration: '4:38', youtube: 'iGZxJGgkc3M',
+  },
+  {
     id: 'olof-palme', series: 'sweden', lang: 'zh',
     title: 'Swedish Prime Minister Olof Palme',
     date: '2026-12-12', duration: '4:09', youtube: 'pMTgWBNQTko',

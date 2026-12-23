@@ -14,7 +14,7 @@ AI is changing both ends of hiring at once. Candidates can now produce a complet
 
 ![A recruiter facing a tower of AI-screened CVs, while a notebook of documented work steps lies open on the desk](/images/ai-hiring-evidence.jpg)
 
-I’ve spent about five years putting generative AI into production work. One lesson carries straight over to hiring: a polished output tells you very little about the process behind it. What I trust is work I can inspect.
+I’ve spent more than four years putting generative AI into production work. One lesson carries straight over to hiring: a polished output tells you very little about the process behind it. What I trust is work I can inspect.
 
 ## The scale problem: more applications, less trust
 

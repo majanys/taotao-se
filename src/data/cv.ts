@@ -43,7 +43,7 @@ export const CV = {
     { en: '7+ years of line management and organisational development', zh: '7 年以上直线管理与组织发展经验' },
     { en: 'More than four years of hands-on work with generative AI (since 2022), leading AI adoption, governance and change', zh: '四年多生成式 AI 实践经验（自 2022 年起），负责 AI 落地、治理与变革管理' },
     { en: '10 years as business owner for external suppliers and partners, together with Procurement and Legal', zh: '10 年担任外部供应商与合作伙伴的业务负责人，与采购和法务部门合作' },
-    { en: 'International background: studies in China, Germany and Italy; 15+ years living and working in Sweden', zh: '国际背景：在中国、德国和意大利求学；在瑞典生活工作 15 年以上' },
+    { en: 'International background: studies in China, Germany and Italy; 16+ years living in Sweden', zh: '国际背景：在中国、德国和意大利求学；在瑞典生活 16 年多' },
     { en: 'Swedish citizen, PMP certified (PMI, December 2026), committed to lifelong learning', zh: '瑞典公民，PMP 认证（PMI，2026 年 12 月），坚持终身学习' },
   ] as T[],
 

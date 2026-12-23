@@ -72,6 +72,12 @@ export const VIDEOS: Video[] = [
     article: '/writing/body-consciousness-soul-2026/',
   },
   {
+    id: 'bcs-ep3-en', series: 'body-consciousness-soul', lang: 'en',
+    title: 'Be a gardener, not an architect: why reorganisations grow back', ep: 3,
+    date: '2026-12-23', duration: '2:55', youtube: '7ybdymAiPjQ',
+    article: '/writing/body-consciousness-soul-2026/',
+  },
+  {
     id: 'swedish-interview-01',
     series: 'swedish-at-work',
     lang: 'sv',

@@ -54,6 +54,11 @@ export const SERIES = {
 
 export const VIDEOS: Video[] = [
   {
+    id: 'south-sweden-zh', series: 'sweden', lang: 'zh',
+    title: '瑞典南部',
+    date: '2026-11-21', duration: '3:31', youtube: '9LcEqzK2YNg',
+  },
+  {
     id: 'nobel-2026', series: 'sweden', lang: 'zh',
     title: 'Nobel Prize 2026: ceremony and banquet',
     date: '2026-12-11', duration: '4:38', youtube: 'iGZxJGgkc3M',

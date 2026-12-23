@@ -54,6 +54,11 @@ export const SERIES = {
 
 export const VIDEOS: Video[] = [
   {
+    id: 'lucia-2026', series: 'sweden', lang: 'zh',
+    title: 'Sweden Santa Lucia 2026',
+    date: '2026-12-12', duration: '4:21', youtube: '9nqhj3_nX2M',
+  },
+  {
     id: 'sweden-denmark-cousins-zh', series: 'sweden', lang: 'zh',
     title: '瑞典丹麦，一对别扭的表兄弟',
     date: '2026-12-13', duration: '3:54', youtube: 'u_kl_-LzYzw',

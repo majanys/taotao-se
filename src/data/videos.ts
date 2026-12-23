@@ -38,6 +38,12 @@ export const SERIES = {
     blurb: 'Short dialogues in workplace Swedish, with Swedish and English subtitles.',
     blurbZh: '职场常用瑞典语的短对话，配瑞典语和英语字幕。',
   },
+  'stories': {
+    en: 'Small stories',
+    zh: '生活小故事',
+    blurb: 'Short personal stories from everyday life.',
+    blurbZh: '日常生活里的小故事。',
+  },
   'body-consciousness-soul': {
     en: 'Body · Consciousness · Soul',
     zh: '身体 · 意识 · 魂',
@@ -47,6 +53,12 @@ export const SERIES = {
 } as const;
 
 export const VIDEOS: Video[] = [
+  {
+    id: 'fur-coat-sv', series: 'stories', lang: 'sv',
+    title: 'En päls som fick mig att inse hur lyckligt lottad jag är',
+    titleEn: 'A fur coat that made me realise how lucky I am',
+    date: '2026-12-19', duration: '3:50', youtube: 'PEZw4frg3Sw',
+  },
   {
     id: 'ai-six-percent', series: 'ai-in-practice', lang: 'en',
     title: 'Same AI, different results: what the 6% of companies making money do differently',

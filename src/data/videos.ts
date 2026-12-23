@@ -78,6 +78,30 @@ export const VIDEOS: Video[] = [
     article: '/writing/body-consciousness-soul-2026/',
   },
   {
+    id: 'bcs-ep4-en', series: 'body-consciousness-soul', lang: 'en',
+    title: 'Will AI make people more equal? Half yes, half no', ep: 4,
+    date: '2026-12-23', duration: '2:42', youtube: 'F9QSMKQwa9g',
+    article: '/writing/body-consciousness-soul-2026/',
+  },
+  {
+    id: 'bcs-ep5-en', series: 'body-consciousness-soul', lang: 'en',
+    title: 'Why do I keep publishing? The one who gains most is me', ep: 5,
+    date: '2026-12-23', duration: '2:25', youtube: '1xMgo-8UJMU',
+    article: '/writing/body-consciousness-soul-2026/',
+  },
+  {
+    id: 'bcs-ep6-en', series: 'body-consciousness-soul', lang: 'en',
+    title: "There's a universe in my head", ep: 6,
+    date: '2026-12-23', duration: '2:16', youtube: 'CCSNdx4EDkI',
+    article: '/writing/body-consciousness-soul-2026/',
+  },
+  {
+    id: 'bcs-ep7-en', series: 'body-consciousness-soul', lang: 'en',
+    title: 'Can fate be calculated? The story of Yuan Liaofan', ep: 7,
+    date: '2026-12-23', duration: '2:44', youtube: 'TYtPX2DxugI',
+    article: '/writing/body-consciousness-soul-2026/',
+  },
+  {
     id: 'swedish-interview-01',
     series: 'swedish-at-work',
     lang: 'sv',

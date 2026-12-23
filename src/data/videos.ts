@@ -54,6 +54,11 @@ export const SERIES = {
 
 export const VIDEOS: Video[] = [
   {
+    id: 'sweden-denmark-cousins-zh', series: 'sweden', lang: 'zh',
+    title: '瑞典丹麦，一对别扭的表兄弟',
+    date: '2026-12-13', duration: '3:54', youtube: 'u_kl_-LzYzw',
+  },
+  {
     id: 'sweden-lu-xun-zh', series: 'sweden', lang: 'zh',
     title: '瑞典的鲁迅',
     date: '2026-12-13', duration: '3:28', youtube: 'Ypqg3xjAz4E',

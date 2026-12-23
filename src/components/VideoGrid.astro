@@ -1,0 +1,61 @@
+---
+import { VIDEOS, SERIES, LANG_LABEL } from '../data/videos';
+interface Props { lang?: 'en' | 'zh' }
+const { lang = 'en' } = Astro.props;
+const zh = lang === 'zh';
+const order = Object.keys(SERIES) as (keyof typeof SERIES)[];
+const groups = order
+  .map((k) => ({ key: k, s: SERIES[k], items: VIDEOS.filter((v) => v.series === k).sort((a, b) => (a.ep ?? 0) - (b.ep ?? 0) || b.date.localeCompare(a.date)) }))
+  .filter((g) => g.items.length);
+const langs = [...new Set(VIDEOS.map((v) => v.lang))];
+---
+{langs.length > 1 && (
+  <div class="vfilter" role="group" aria-label={zh ? '按语言筛选' : 'Filter by language'}>
+    <button type="button" data-lang="all" aria-pressed="true">{zh ? '全部' : 'All'}</button>
+    {langs.map((l) => <button type="button" data-lang={l} aria-pressed="false">{zh ? LANG_LABEL[l].zh : LANG_LABEL[l].en}</button>)}
+  </div>
+)}
+{groups.map((g) => (
+  <section class="vseries">
+    <div class="sechead"><h2>{zh ? g.s.zh : g.s.en}</h2></div>
+    <p class="vblurb">{zh ? g.s.blurbZh : g.s.blurb}</p>
+    <ul class="vgrid">
+      {g.items.map((v) => (
+        <li class="vcard" data-lang={v.lang}>
+          <div class="vframe">
+            {v.youtube ? (
+              <iframe src={`https://www.youtube-nocookie.com/embed/${v.youtube}`} title={v.title} loading="lazy"
+                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+            ) : v.file ? (
+              <video controls preload="none" playsinline poster={v.poster}><source src={v.file} type="video/mp4" /></video>
+            ) : v.poster ? <img src={v.poster} alt="" loading="lazy" /> : null}
+          </div>
+          <div class="vmeta">
+            <span class="vtag">{zh ? LANG_LABEL[v.lang].zh : LANG_LABEL[v.lang].en}</span>
+            {v.ep && <span>{zh ? `第 ${v.ep} 集` : `Ep. ${v.ep}`}</span>}
+            <span>{v.duration}</span>
+            <time datetime={v.date}>{v.date}</time>
+          </div>
+          <h3 lang={v.lang === 'zh' ? 'zh-Hans' : v.lang}>{v.title}</h3>
+          {v.titleEn && v.lang !== 'en' && <p class="vgloss">{v.titleEn}</p>}
+          {(zh ? v.noteZh : v.note) && <p class="vnote">{zh ? v.noteZh : v.note}</p>}
+          <p class="vlinks">
+            {v.youtube && <a href={`https://www.youtube.com/watch?v=${v.youtube}`}>YouTube</a>}
+            {v.xiaohongshu && <a href={v.xiaohongshu}>{zh ? '小红书' : 'Xiaohongshu'}</a>}
+            {v.channels && <a href={v.channels}>{zh ? '视频号' : 'WeChat Channels'}</a>}
+            {v.article && <a href={v.article}>{zh ? '相关文章' : 'Related article'}</a>}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </section>
+))}
+<script>
+  const bar = document.querySelector('.vfilter');
+  bar?.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button'); if (!b) return;
+    const l = b.dataset.lang;
+    bar.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('.vcard').forEach((c) => { c.hidden = l !== 'all' && c.dataset.lang !== l; });
+  });
+</script>

@@ -216,3 +216,23 @@ p { margin: 0 0 1.1em; }
 .cv-cert .when { font-size: 14px; color: var(--muted); }
 .cv-cert .cert-links { margin-top: 10px; }
 @media (max-width: 640px) { .cv-cert .cert-card { grid-template-columns: 1fr; } }
+
+/* videos */
+.vwrap { padding-bottom: 8px; }
+.vfilter { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 8px; }
+.vfilter button { font: 600 14px var(--sans); color: var(--muted); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.vfilter button[aria-pressed='true'] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+.vseries { border-top: 2px solid var(--ink); margin-top: 28px; padding-top: 18px; }
+.vseries .sechead h2 { margin: 0 0 4px; }
+.vblurb { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+.vgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 32px 28px; }
+.vcard[hidden] { display: none; }
+.vframe { aspect-ratio: 16 / 9; background: var(--panel); border-radius: 8px; overflow: hidden; }
+.vframe video, .vframe iframe, .vframe img { width: 100%; height: 100%; display: block; border: 0; object-fit: cover; }
+.vmeta { display: flex; gap: 6px 12px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--muted); margin-top: 12px; }
+.vtag { font-weight: 600; color: var(--accent); }
+.vcard h3 { margin: 6px 0 2px; font-size: 20px; }
+.vgloss { margin: 0; color: var(--muted); font-size: 15px; }
+.vnote { margin: 8px 0 0; font-size: 15px; }
+.vlinks { display: flex; gap: 14px; flex-wrap: wrap; margin: 8px 0 0; font-size: 14px; font-weight: 600; }
+.vlinks:empty { display: none; }

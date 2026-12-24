@@ -260,9 +260,18 @@ export const VIDEOS: Video[] = [
     article: '/writing/body-consciousness-soul-2026/',
   },
   {
+    id: 'swedish-first-day', series: 'swedish-at-work', lang: 'sv', alsoIn: ['en'],
+    title: 'Första dagen',
+    titleEn: 'Your first day at work',
+    date: '2026-12-24', duration: '1:05', youtube: 'G6BCYGD6wF0',
+    note: 'Meeting your mentor, a tour of the office, setting up your computer and a new colleague.',
+    noteZh: '上班第一天：见导师、参观办公室、配置电脑，再认识一位新同事。',
+  },
+  {
     id: 'swedish-interview-01',
     series: 'swedish-at-work',
     lang: 'sv',
+    alsoIn: ['en'],
     title: 'Anställningsintervjun',
     titleEn: 'The job interview',
     date: '2026-12-23',

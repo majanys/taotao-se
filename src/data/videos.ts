@@ -69,6 +69,14 @@ export const VIDEOS: Video[] = [
     noteZh: '在瑞典十六年，写给自己的一封信。瑞典语配音，瑞典语和英文双语字幕。',
   },
   {
+    id: 'letter-to-myself-zh', series: 'sweden', lang: 'zh',
+    title: '写给瑞典年龄16岁的自己',
+    titleEn: 'To myself, sixteen Swedish years old',
+    date: '2026-12-24', duration: '2:51', youtube: 'tnn7ZZdQbSc',
+    note: 'A letter to myself after sixteen years in Sweden. In Chinese, with Chinese subtitles.',
+    noteZh: '在瑞典十六年，写给自己的一封信。中文配音，中文字幕。',
+  },
+  {
     id: 'my-2026', series: 'year-in-review', lang: 'en',
     title: 'My 2026: Traces of a Life Lived',
     date: '2026-12-24', duration: '15:09', youtube: 'k-7vRpHHsA4',

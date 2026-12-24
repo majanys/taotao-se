@@ -30,6 +30,7 @@ sources:
     url: "https://www.deloitte.com/cn/en/services/consulting/perspectives/hku-and-deloitte-china-ai-adoption-index-2026.html"
   - name: "PwC Strategy&, AI-driven change and the next big thing"
     url: "https://www.strategyand.pwc.com/de/en/functions/digital/ai-driven-change.html"
+related: [ai-six-percent-what-they-do-right, ai-hiring-real-ability]
 ---
 
 "European companies are slow. Slow meetings, slow decisions, so of course they're slow with AI." I've lived in Europe for nearly twenty years, more than sixteen of them in Sweden, and I've spent over four years putting AI into production work in a large organisation. I used to think so too. Then I looked at the data.

@@ -6,6 +6,7 @@ pillar: ideas
 tags: [意识, 哲学, 人生意义, 变革管理, AI 与领导力]
 image: /images/body-soul-cover.jpg
 translationKey: body-consciousness-soul-2026
+related: [ten-years-rehearsal, working-with-ai-58-companies]
 ---
 
 *2026 年个人思想总结，及其对 AI 时代变革领导力的启示*

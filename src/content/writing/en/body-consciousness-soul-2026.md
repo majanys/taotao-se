@@ -6,6 +6,7 @@ pillar: ideas
 tags: [consciousness, philosophy, meaning, change management, AI leadership]
 image: /images/body-soul-cover.jpg
 translationKey: body-consciousness-soul-2026
+related: [moving-the-channel-working-paper, ten-years-rehearsal]
 ---
 
 *A 2026 personal synthesis and its implications for change leadership in the age of AI*

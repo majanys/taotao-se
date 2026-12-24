@@ -5,6 +5,7 @@ pubDate: 2026-12-14
 pillar: ai-transformation
 tags: [AI transformation, AI adoption, organisational design, future of work, Anthropic]
 translationKey: working-with-ai-58-companies
+related: [ai-six-percent-what-they-do-right, moving-the-channel-working-paper]
 ---
 
 Most AI adoption reports are surveys of intentions. [Working with AI](https://www.anthropic.com/research/working-with-ai), published by Anthropic's economics team on 23 November 2026, is different. The researchers spoke to people inside 58 companies and asked what actually happened when AI met real workflows, budgets and egos.

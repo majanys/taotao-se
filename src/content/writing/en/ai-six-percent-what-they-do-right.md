@@ -30,6 +30,7 @@ sources:
     url: "https://www.bcg.com/press/30september2026-ai-starting-to-pay-off-companies-generate-value"
   - name: "MIT NANDA, The GenAI Divide (reported by Fortune)"
     url: "https://finance.yahoo.com/news/mit-report-95-generative-ai-105412686.html"
+related: [moving-the-channel-working-paper, europe-ai-behind-half-right]
 ---
 
 Out of a hundred companies using AI, only about six make serious money from it. In [my previous piece](/writing/europe-ai-behind-half-right/) I showed that the gap isn't about whether companies use AI, but whether it turns into profit. This piece answers the obvious next question: what are those six doing right?

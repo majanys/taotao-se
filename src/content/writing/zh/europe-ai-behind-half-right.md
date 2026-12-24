@@ -30,6 +30,7 @@ sources:
     url: "https://www.deloitte.com/cn/en/services/consulting/perspectives/hku-and-deloitte-china-ai-adoption-index-2026.html"
   - name: "PwC Strategy&, AI-driven change and the next big thing"
     url: "https://www.strategyand.pwc.com/de/en/functions/digital/ai-driven-change.html"
+related: [ai-six-percent-what-they-do-right, ai-hiring-real-ability]
 ---
 
 "欧洲公司开会慢、做决定慢，AI 肯定也慢。"我在欧洲生活了将近二十年，其中十六年多在瑞典，在一家大型组织里做 AI 生产落地四年多。以前我也这么想，直到我认真去看了数据。

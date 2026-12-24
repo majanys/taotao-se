@@ -30,6 +30,7 @@ sources:
     url: "https://www.bcg.com/press/30september2026-ai-starting-to-pay-off-companies-generate-value"
   - name: "MIT NANDA, The GenAI Divide（Fortune 报道）"
     url: "https://finance.yahoo.com/news/mit-report-95-generative-ai-105412686.html"
+related: [working-with-ai-58-companies, europe-ai-behind-half-right]
 ---
 
 一百家用 AI 的公司里，只有大约六家真正靠它赚到了大钱。在[上一篇文章](/zh/writing/europe-ai-behind-half-right/)里我讲过：差距不在用不用 AI，而在能不能把它变成利润。这一篇回答接下来那个问题：这六家，到底做对了什么？

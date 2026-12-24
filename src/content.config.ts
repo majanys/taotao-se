@@ -28,6 +28,8 @@ const writing = defineCollection({
     sources: z.array(z.object({ name: z.string(), url: z.string().url() })).default([]),
     video: z.string().url().optional(),
     videoTitle: z.string().optional(),
+    // Articles suggested at the end (file names, same language). 文末推荐的文章。
+    related: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),
 });

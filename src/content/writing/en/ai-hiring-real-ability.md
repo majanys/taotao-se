@@ -6,6 +6,7 @@ pillar: observations
 tags: [AI in hiring, skills-first hiring, Sweden, Denmark, future of work]
 image: /images/ai-hiring-evidence.jpg
 translationKey: ai-hiring-real-ability
+related: [ten-years-rehearsal, working-with-ai-58-companies]
 ---
 
 AI is changing both ends of hiring at once. Candidates can now produce a complete, polished application in minutes. Recruiters increasingly use AI to source, screen and assess. So the real question is no longer *who used AI*. It is this:

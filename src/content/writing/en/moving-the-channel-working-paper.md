@@ -7,6 +7,7 @@ pillar: ai-transformation
 tags: [research proposal, working paper, AI transformation, organisational change, organisational learning, leadership, PhD]
 image: /images/body-soul-fig6.png
 translationKey: moving-the-channel-working-paper
+related: [working-with-ai-58-companies, ai-six-percent-what-they-do-right]
 ---
 
 **Working paper · Draft towards a doctoral research proposal · December 2026**

@@ -5,6 +5,7 @@ pubDate: 2026-12-14
 pillar: ai-transformation
 tags: [AI 转型, AI 落地, 组织设计, 未来工作, Anthropic]
 translationKey: working-with-ai-58-companies
+related: [ai-six-percent-what-they-do-right, ai-hiring-real-ability]
 ---
 
 大多数 AI 落地报告调查的是"打算怎么做"。Anthropic 经济研究团队 2026 年 11 月 23 日发布的 [Working with AI](https://www.anthropic.com/research/working-with-ai) 不一样：研究人员走进 58 家公司，问的是 AI 真正碰上工作流程、预算和人的时候，到底发生了什么。

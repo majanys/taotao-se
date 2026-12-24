@@ -6,6 +6,7 @@ pillar: observations
 tags: [AI 招聘, 技能优先, 瑞典, 丹麦, 未来工作]
 image: /images/ai-hiring-evidence.jpg
 translationKey: ai-hiring-real-ability
+related: [ten-years-rehearsal, working-with-ai-58-companies]
 ---
 
 AI 正在同时改变招聘的两端：候选人更容易写出完整、漂亮的申请材料；招聘团队也更常用 AI 搜寻、筛选和评估人才。真正的问题已经不只是"谁用了 AI"，而是：

@@ -6,6 +6,7 @@ pillar: ideas
 tags: [AI and work, future of work, wellbeing, meaning, career transition]
 image: /images/five-regrets-en.jpg
 translationKey: ten-years-rehearsal
+related: [ai-hiring-real-ability, body-consciousness-soul-2026]
 ---
 
 A recent interview with an AI researcher made a blunt prediction: over the next decade, most of us will lose our jobs, find short-lived work again, and eventually become permanently unemployable.

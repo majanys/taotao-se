@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import { render } from 'astro:content';
 import { SITE, PILLARS } from '../site.config';
-import { langOf, urlOf, fmtDate, iso, translationOf, readingMinutes, type Post } from '../lib/posts';
+import PostList from './PostList.astro';
+import { getPosts, slugOf, langOf, urlOf, fmtDate, iso, translationOf, readingMinutes, type Post } from '../lib/posts';
 
 interface Props { post: Post }
 const { post } = Astro.props;
@@ -71,6 +72,8 @@ const crumbs = {
 const t = lang === 'zh'
   ? { pub: '发布于', upd: '更新于', min: `${mins} 分钟阅读`, other: '阅读英文版', toc: '本文内容' }
   : { pub: 'Published', upd: 'Updated', min: `${mins} min read`, other: '阅读中文版', toc: 'In this piece' };
+const siblings = await getPosts(lang);
+const related = d.related.flatMap((s) => siblings.filter((p) => slugOf(p) === s));
 const h2s = headings.filter((h) => h.depth === 2);
 ---
 <Base
@@ -114,6 +117,12 @@ const h2s = headings.filter((h) => h.depth === 2);
     </div>
     {d.tags.length > 0 && (
       <div class="tags read">{d.tags.map((tag) => <span>{tag}</span>)}</div>
+    )}
+    {related.length > 0 && (
+      <aside class="read" style="margin-top:56px" aria-label={lang === 'zh' ? '接着读' : 'Read next'}>
+        <h2>{lang === 'zh' ? '接着读' : 'Read next'}</h2>
+        <PostList posts={related} />
+      </aside>
     )}
     <div style="height:64px"></div>
   </article>

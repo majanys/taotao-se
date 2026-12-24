@@ -11,6 +11,7 @@ sources:
     url: "https://github.com/wrong-nebula/sculta"
   - name: "Sculta on Open Source Alternatives (use cases and limits)"
     url: "https://www.opensourcealternatives.to/item/sculta"
+related: [working-with-ai-58-companies, ai-six-percent-what-they-do-right]
 ---
 
 Sculta does not replace Blender. It replaces the part of Blender that AI agents were never good at using: a 953 MB creative suite driven blind through Python scripts.

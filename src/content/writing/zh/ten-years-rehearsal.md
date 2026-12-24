@@ -6,6 +6,7 @@ pillar: ideas
 tags: [AI 与工作, 未来工作, 身心健康, 人生意义, 职业转型]
 image: /images/five-regrets-zh.jpg
 translationKey: ten-years-rehearsal
+related: [ai-hiring-real-ability, body-consciousness-soul-2026]
 ---
 
 最近看了一个 AI 研究员的访谈，他的预测很直接：未来十年，我们大部分人会经历失业，然后短暂地找到一份工作，最终永久失业。

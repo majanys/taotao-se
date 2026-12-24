@@ -21,8 +21,8 @@ export const videoSchema = (lang: 'en' | 'zh') =>
       ? `https://i.ytimg.com/vi/${v.youtube}/hqdefault.jpg`
       : new URL(v.poster!, SITE.url).href,
     uploadDate: v.date,
-    duration: isoDuration(v.duration),
-    inLanguage: v.lang === 'zh' ? 'zh-Hans' : v.lang,
+    ...(v.duration ? { duration: isoDuration(v.duration) } : {}),
+    ...(v.lang ? { inLanguage: v.lang === 'zh' ? 'zh-Hans' : v.lang } : {}),
     ...(v.youtube
       ? { embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtube}`, url: `https://www.youtube.com/watch?v=${v.youtube}` }
       : { contentUrl: new URL(v.file!, SITE.url).href }),

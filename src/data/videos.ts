@@ -9,12 +9,12 @@ export type VideoLang = 'zh' | 'en' | 'sv';
 export interface Video {
   id: string;
   series: keyof typeof SERIES;
-  lang: VideoLang;
+  lang?: VideoLang;       // leave out until the spoken language is confirmed
   title: string;          // in the video's own language
   titleEn?: string;       // English gloss, shown under non-English titles
   ep?: number;            // episode number within the series
   date: string;           // YYYY-MM-DD
-  duration: string;       // m:ss
+  duration?: string;      // m:ss
   file?: string;          // self-hosted web copy under /public, e.g. /videos/x.mp4
   poster?: string;        // cover image under /public
   youtube?: string;       // YouTube video ID
@@ -26,6 +26,12 @@ export interface Video {
 }
 
 export const SERIES = {
+  'year-in-review': {
+    en: 'Year in review',
+    zh: '年度回顾',
+    blurb: 'Looking back at 2026 and ahead to 2027.',
+    blurbZh: '回顾 2026，也看看 2027。',
+  },
   'ai-in-practice': {
     en: 'AI in practice',
     zh: 'AI 落地观察',
@@ -53,6 +59,11 @@ export const SERIES = {
 } as const;
 
 export const VIDEOS: Video[] = [
+  {
+    id: 'my-2026', series: 'year-in-review',
+    title: 'My 2026: Traces of a Life Lived',
+    date: '2026-12-24', youtube: 'k-7vRpHHsA4',
+  },
   {
     id: 'south-sweden-zh', series: 'sweden', lang: 'zh',
     title: '瑞典南部',
@@ -141,6 +152,94 @@ export const VIDEOS: Video[] = [
     id: 'bcs-ep7-en', series: 'body-consciousness-soul', lang: 'en',
     title: 'Can fate be calculated? The story of Yuan Liaofan', ep: 7,
     date: '2026-12-23', duration: '2:44', youtube: 'TYtPX2DxugI',
+    article: '/writing/body-consciousness-soul-2026/',
+  },
+  {
+    id: 'bcs-ep1-zh', series: 'body-consciousness-soul', lang: 'zh',
+    title: '人死以后，身体、意识、魂去了哪里？', ep: 1,
+    titleEn: 'After we die, where do the body, consciousness and soul go?',
+    date: '2026-12-24', youtube: '1yia0YhxGNQ',
+    article: '/zh/writing/body-consciousness-soul-2026/',
+  },
+  {
+    id: 'bcs-ep2-zh', series: 'body-consciousness-soul', lang: 'zh',
+    title: '创造力有八个等级：AI 在第几级？你呢？', ep: 2,
+    titleEn: 'Creativity has eight levels. Which level is AI on? And you?',
+    date: '2026-12-24', youtube: '4GqcVDSeQVM',
+    article: '/zh/writing/body-consciousness-soul-2026/',
+  },
+  {
+    id: 'bcs-ep3-zh', series: 'body-consciousness-soul', lang: 'zh',
+    title: '做园丁，不做建筑师：公司为什么越重组，越像原来？', ep: 3,
+    titleEn: 'Be a gardener, not an architect: why reorganisations grow back',
+    date: '2026-12-24', youtube: 'gA27_af4mZI',
+    article: '/zh/writing/body-consciousness-soul-2026/',
+  },
+  {
+    id: 'bcs-ep4-zh', series: 'body-consciousness-soul', lang: 'zh',
+    title: 'AI 真的让人更平等吗？答案是一半是，一半不是', ep: 4,
+    titleEn: 'Will AI make people more equal? Half yes, half no',
+    date: '2026-12-24', youtube: 'TM5AtWyee0A',
+    article: '/zh/writing/body-consciousness-soul-2026/',
+  },
+  {
+    id: 'bcs-ep5-zh', series: 'body-consciousness-soul', lang: 'zh',
+    title: '为什么我要坚持输出？最大的受益者，是我自己', ep: 5,
+    titleEn: 'Why do I keep publishing? The one who gains most is me',
+    date: '2026-12-24', youtube: '6JBQv4FWKo4',
+    article: '/zh/writing/body-consciousness-soul-2026/',
+  },
+  {
+    id: 'bcs-ep6-zh', series: 'body-consciousness-soul', lang: 'zh',
+    title: '我脑子里有一个宇宙：一粒微尘见大千', ep: 6,
+    titleEn: 'There\'s a universe in my head',
+    date: '2026-12-24', youtube: 'fKovbYenoXk',
+    article: '/zh/writing/body-consciousness-soul-2026/',
+  },
+  {
+    id: 'bcs-ep7-zh', series: 'body-consciousness-soul', lang: 'zh',
+    title: '命，能被算出来吗？袁了凡的故事', ep: 7,
+    titleEn: 'Can fate be calculated? The story of Yuan Liaofan',
+    date: '2026-12-24', youtube: 'CufIjn0Nayc',
+    article: '/zh/writing/body-consciousness-soul-2026/',
+  },
+  {
+    id: 'bcs-ep8-zh', series: 'body-consciousness-soul', lang: 'zh',
+    title: '混沌期，怎样给自己减熵？秩序需要一直投入', ep: 8,
+    titleEn: 'In chaos, how do you lower your entropy?',
+    date: '2026-12-24', youtube: 'DltmBVsF8Eg',
+    article: '/zh/writing/body-consciousness-soul-2026/',
+  },
+  {
+    id: 'bcs-ep9-zh', series: 'body-consciousness-soul', lang: 'zh',
+    title: '做钻石，还是做火焰？我们本身就是火焰', ep: 9,
+    titleEn: 'Be a diamond, or a flame? We are flames',
+    date: '2026-12-24', youtube: 'ZRKmlPOke1g',
+    article: '/zh/writing/body-consciousness-soul-2026/',
+  },
+  {
+    id: 'bcs-ep10-zh', series: 'body-consciousness-soul', lang: 'zh',
+    title: '你一直戴着一副看不见的眼镜：什么时候摘下，什么时候戴上', ep: 10,
+    titleEn: 'You\'ve always worn invisible glasses',
+    date: '2026-12-24', youtube: 'ilhS3d8GDXI',
+    article: '/zh/writing/body-consciousness-soul-2026/',
+  },
+  {
+    id: 'bcs-ep8-en', series: 'body-consciousness-soul', lang: 'en',
+    title: 'In chaos, how do you lower your entropy?', ep: 8,
+    date: '2026-12-24', youtube: 'JqwK5wnMmbM',
+    article: '/writing/body-consciousness-soul-2026/',
+  },
+  {
+    id: 'bcs-ep9-en', series: 'body-consciousness-soul', lang: 'en',
+    title: 'Be a diamond, or a flame? We are flames', ep: 9,
+    date: '2026-12-24', youtube: 'W6wJA1mAVuE',
+    article: '/writing/body-consciousness-soul-2026/',
+  },
+  {
+    id: 'bcs-ep10-en', series: 'body-consciousness-soul', lang: 'en',
+    title: 'You\'ve always worn invisible glasses', ep: 10,
+    date: '2026-12-24', youtube: 'guTcDrZ8hlY',
     article: '/writing/body-consciousness-soul-2026/',
   },
   {

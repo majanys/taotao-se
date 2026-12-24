@@ -7,7 +7,7 @@ const order = Object.keys(SERIES) as (keyof typeof SERIES)[];
 const groups = order
   .map((k) => ({ key: k, s: SERIES[k], items: VIDEOS.filter((v) => v.series === k).sort((a, b) => (a.ep ?? 0) - (b.ep ?? 0) || b.date.localeCompare(a.date)) }))
   .filter((g) => g.items.length);
-const langs = [...new Set(VIDEOS.map((v) => v.lang))];
+const langs = [...new Set(VIDEOS.flatMap((v) => v.lang ?? []))];
 ---
 {langs.length > 1 && (
   <div class="vfilter" role="group" aria-label={zh ? '按语言筛选' : 'Filter by language'}>
@@ -31,9 +31,9 @@ const langs = [...new Set(VIDEOS.map((v) => v.lang))];
             ) : v.poster ? <img src={v.poster} alt="" loading="lazy" /> : null}
           </div>
           <div class="vmeta">
-            <span class="vtag">{zh ? LANG_LABEL[v.lang].zh : LANG_LABEL[v.lang].en}</span>
+            {v.lang && <span class="vtag">{zh ? LANG_LABEL[v.lang].zh : LANG_LABEL[v.lang].en}</span>}
             {v.ep && <span>{zh ? `第 ${v.ep} 集` : `Ep. ${v.ep}`}</span>}
-            <span>{v.duration}</span>
+            {v.duration && <span>{v.duration}</span>}
             <time datetime={v.date}>{v.date}</time>
           </div>
           <h3 lang={v.lang === 'zh' ? 'zh-Hans' : v.lang}>{v.title}</h3>

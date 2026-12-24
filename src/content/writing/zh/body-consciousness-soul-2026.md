@@ -528,6 +528,4 @@ related: [ten-years-rehearsal, working-with-ai-58-companies]
 
 - 《庄子·知北游》；《道德经》第一、五、二十五章；《心经》（玄奘译）；世亲《唯识三十颂》（玄奘译）；《那先比丘经》；法藏《华严金师子章》；永嘉玄觉《证道歌》；《朱子语类》；袁了凡《了凡四训》；《增支部》6.55。
 
-<p class="note"><small>（写给自己的备注：参考文献根据我已知的资料整理，正式投稿前需逐条核对卷期与页码。）</small></p>
-
 <p class="pdf-dl"><strong>下载 PDF：</strong><a href="/pdf/body-consciousness-soul-2026-zh.pdf">中文版</a> · <a href="/pdf/body-consciousness-soul-2026-en.pdf">English</a></p>

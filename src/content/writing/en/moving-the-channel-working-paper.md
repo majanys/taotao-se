@@ -276,6 +276,4 @@ Most organisations are treating AI as a question of tools and use cases. This pa
 - Weick, K. E., & Quinn, R. E. (1999). Organizational change and development. *Annual Review of Psychology, 50*, 361–386. [doi.org/10.1146/annurev.psych.50.1.361](https://doi.org/10.1146/annurev.psych.50.1.361)
 - Wessel, L., Baiyere, A., Ologeanu-Taddei, R., Cha, J., & Blegind Jensen, T. (2021). Unpacking the difference between digital transformation and IT-enabled organizational transformation. *Journal of the Association for Information Systems, 22*(1), 102–129. [doi.org/10.17705/1jais.00655](https://doi.org/10.17705/1jais.00655)
 
-<p class="note"><small>(Note to myself: references compiled from my own knowledge; check volumes and page numbers against the original sources before formal submission.)</small></p>
-
 <p class="pdf-dl"><strong>Download PDF:</strong> <a href="/pdf/moving-the-channel-working-paper.pdf">English</a></p>

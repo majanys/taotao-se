@@ -482,6 +482,4 @@ Yet I am full of anticipation for 2027. I feel it will be the year I distil the 
 
 - 《庄子·知北游》；《道德经》第一、五、二十五章；《心经》（玄奘译）；世亲《唯识三十颂》（玄奘译）；《那先比丘经》；法藏《华严金师子章》；永嘉玄觉《证道歌》；《朱子语类》；袁了凡《了凡四训》；《增支部》6.55。
 
-<p class="note"><small>(Note to myself: references compiled from my own knowledge; check volumes and page numbers against the original sources before formal submission.)</small></p>
-
 <p class="pdf-dl"><strong>Download PDF:</strong> <a href="/pdf/body-consciousness-soul-2026-en.pdf">English</a> · <a href="/pdf/body-consciousness-soul-2026-zh.pdf">中文</a></p>

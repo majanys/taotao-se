@@ -7,7 +7,9 @@ export const SITE = {
   name: 'Taotao',
   fullName: 'Tao Ma',
   url: 'https://taotao.se',
-  title: 'Taotao — AI transformation, observations, ideas',
+  title: 'Tao Ma (Taotao) · AI Transformation Leader',
+  // Full name + nickname, used in page titles, bylines and structured data.
+  displayName: 'Tao Ma (Taotao)',
   description:
     'Notes on AI transformation, observations and ideas by Tao Ma (Taotao), a transformation and AI programme leader based in Älmhult, Sweden.',
   tagline: 'Face inward. Embrace what comes next.',
@@ -40,18 +42,21 @@ export const PILLARS = {
     zh: 'AI 转型',
     blurb:
       'How generative AI moves from demo to daily work: pipelines, people, process and the evidence that it actually helps.',
+    blurbZh: '生成式 AI 怎样从演示走进日常工作：流程、人、方法，以及它真正有用的证据。',
   },
   observations: {
     name: 'Observations',
     zh: '观察',
     blurb:
       'What I notice in work, hiring, culture and technology, with data where I have it and honesty where I don’t.',
+    blurbZh: '我在工作、招聘、文化和技术中看到的东西。有数据就用数据，没有就坦白说明。',
   },
   ideas: {
     name: 'Ideas',
     zh: '想法',
     blurb:
       'Early thoughts, experiments and things worth building. Some will turn out wrong, and that is part of the point.',
+    blurbZh: '早期的思考、实验和值得动手做的事。有些会被证明是错的，这也是意义的一部分。',
   },
 } as const;
 

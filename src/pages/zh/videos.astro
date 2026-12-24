@@ -1,8 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import VideoGrid from '../../components/VideoGrid.astro';
+import { videoSchema } from '../../lib/videoSchema';
 ---
-<Base lang="zh" title="视频" description="Tao Ma 用 AI 制作的短动画视频：自己写稿、用自己的克隆声音配音、用代码做动画，有中文、英文和瑞典语版本。" alternates={[{ lang: 'en', href: '/videos/' }]} nav="videos">
+<Base lang="zh" title="视频" description="Tao Ma 用 AI 制作的短动画视频：自己写稿、用自己的克隆声音配音、用代码做动画，有中文、英文和瑞典语版本。" alternates={[{ lang: 'en', href: '/videos/' }]} jsonld={videoSchema('zh')} nav="videos">
   <section class="wrap post-head">
     <h1>视频</h1>
     <p class="lede">我用 AI 制作的短动画视频：稿子自己写，配音用的是我自己的克隆声音，画面用代码画出来，字幕和声音逐句对齐。大部分有中文、英文和瑞典语三个版本。</p>

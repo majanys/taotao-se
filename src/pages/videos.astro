@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import VideoGrid from '../components/VideoGrid.astro';
+import { videoSchema } from '../lib/videoSchema';
 ---
-<Base title="Videos" description="Short animated videos by Tao Ma, made with AI: scripted, voiced with a cloned voice and animated in code, in Chinese, English and Swedish." alternates={[{ lang: 'zh', href: '/zh/videos/' }]} nav="videos">
+<Base title="Videos" description="Short animated videos by Tao Ma, made with AI: scripted, voiced with a cloned voice and animated in code, in Chinese, English and Swedish." alternates={[{ lang: 'zh', href: '/zh/videos/' }]} jsonld={videoSchema('en')} nav="videos">
   <section class="wrap post-head">
     <h1>Videos</h1>
     <p class="lede">Short animated videos that I write and produce with AI: the voice is a clone of my own, the drawings are animated in code, and the subtitles are timed to the speech. Most come in Chinese, English and Swedish.</p>

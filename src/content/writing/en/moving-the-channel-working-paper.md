@@ -1,6 +1,7 @@
 ---
 title: "Moving the Channel, Not the Banks: Leadership and Organisational Learning in the AI Transformation of Large Organisations"
 description: "Working paper (draft) towards a doctoral research proposal. A process view of AI transformation: why most change moves the banks but not the channel, a Grammar–Sentence–Gardener model, five propositions, research questions and a research design."
+seoTitle: "Moving the Channel, Not the Banks: Leading AI Transformation"
 pubDate: 2026-12-22
 pillar: ai-transformation
 tags: [research proposal, working paper, AI transformation, organisational change, organisational learning, leadership, PhD]
@@ -234,26 +235,26 @@ Most organisations are treating AI as a question of tools and use cases. This pa
 ## References
 
 - Argyris, C., & Schön, D. A. (1978). *Organizational learning: A theory of action perspective*. Addison-Wesley.
-- Berente, N., Gu, B., Recker, J., & Santhanam, R. (2021). Managing artificial intelligence. *MIS Quarterly, 45*(3), 1433–1450.
+- Berente, N., Gu, B., Recker, J., & Santhanam, R. (2021). Managing artificial intelligence. *MIS Quarterly, 45*(3), 1433–1450. [doi.org/10.25300/MISQ/2021/16274](https://doi.org/10.25300/MISQ/2021/16274)
 - Boden, M. A. (2004). *The creative mind: Myths and mechanisms* (2nd ed.). Routledge.
 - Brynjolfsson, E., Li, D., & Raymond, L. (2025). Generative AI at work. *Quarterly Journal of Economics, 140*(2), 889–942.
 - Coghlan, D., & Brannick, T. (2014). *Doing action research in your own organization* (4th ed.). Sage.
-- Dell’Acqua, F., et al. (2023). *Navigating the jagged technological frontier* (Working Paper 24-013). Harvard Business School.
+- Dell’Acqua, F., et al. (2023). *Navigating the jagged technological frontier* (Working Paper 24-013). Harvard Business School. [doi.org/10.2139/ssrn.4573321](https://doi.org/10.2139/ssrn.4573321)
 - Edmondson, A. (1999). Psychological safety and learning behavior in work teams. *Administrative Science Quarterly, 44*(2), 350–383.
 - Eisenhardt, K. M. (1989). Building theories from case study research. *Academy of Management Review, 14*(4), 532–550.
 - Faraj, S., Pachidi, S., & Sayegh, K. (2018). Working and organizing in the age of the learning algorithm. *Information and Organization, 28*(1), 62–70.
 - Feldman, M. S., & Pentland, B. T. (2003). Reconceptualizing organizational routines as a source of flexibility and change. *Administrative Science Quarterly, 48*(1), 94–118.
 - Gall, J. (1975). *Systemantics: How systems work and especially how they fail*. Quadrangle.
 - Gersick, C. J. G. (1991). Revolutionary change theories: A multilevel exploration of the punctuated equilibrium paradigm. *Academy of Management Review, 16*(1), 10–36.
-- Gioia, D. A., Corley, K. G., & Hamilton, A. L. (2013). Seeking qualitative rigor in inductive research. *Organizational Research Methods, 16*(1), 15–31.
+- Gioia, D. A., Corley, K. G., & Hamilton, A. L. (2013). Seeking qualitative rigor in inductive research. *Organizational Research Methods, 16*(1), 15–31. [doi.org/10.1177/1094428112452151](https://doi.org/10.1177/1094428112452151)
 - Greiner, L. E. (1972). Evolution and revolution as organizations grow. *Harvard Business Review, 50*(4), 37–46.
 - Heifetz, R., Grashow, A., & Linsky, M. (2009). *The practice of adaptive leadership*. Harvard Business Press.
 - Iansiti, M., & Lakhani, K. R. (2020). *Competing in the age of AI*. Harvard Business Review Press.
-- Kellogg, K. C., Valentine, M. A., & Christin, A. (2020). Algorithms at work: The new contested terrain of control. *Academy of Management Annals, 14*(1), 366–410.
+- Kellogg, K. C., Valentine, M. A., & Christin, A. (2020). Algorithms at work: The new contested terrain of control. *Academy of Management Annals, 14*(1), 366–410. [doi.org/10.5465/annals.2018.0174](https://doi.org/10.5465/annals.2018.0174)
 - Langley, A. (1999). Strategies for theorizing from process data. *Academy of Management Review, 24*(4), 691–710.
-- Langley, A., Smallman, C., Tsoukas, H., & Van de Ven, A. H. (2013). Process studies of change in organization and management. *Academy of Management Journal, 56*(1), 1–13.
-- Lebovitz, S., Lifshitz-Assaf, H., & Levina, N. (2022). To engage or not to engage with AI for critical judgments. *Organization Science, 33*(1), 126–148.
-- March, J. G. (1991). Exploration and exploitation in organizational learning. *Organization Science, 2*(1), 71–87.
+- Langley, A., Smallman, C., Tsoukas, H., & Van de Ven, A. H. (2013). Process studies of change in organization and management. *Academy of Management Journal, 56*(1), 1–13. [doi.org/10.5465/amj.2013.4001](https://doi.org/10.5465/amj.2013.4001)
+- Lebovitz, S., Lifshitz-Assaf, H., & Levina, N. (2022). To engage or not to engage with AI for critical judgments. *Organization Science, 33*(1), 126–148. [doi.org/10.1287/orsc.2021.1549](https://doi.org/10.1287/orsc.2021.1549)
+- March, J. G. (1991). Exploration and exploitation in organizational learning. *Organization Science, 2*(1), 71–87. [doi.org/10.1287/orsc.2.1.71](https://doi.org/10.1287/orsc.2.1.71)
 - Meyer, A. D., Gaba, V., & Colwell, K. A. (2005). Organizing far from equilibrium: Nonlinear change in organizational fields. *Organization Science, 16*(5), 456–473.
 - Orlikowski, W. J. (2000). Using technology and constituting structures: A practice lens for studying technology in organizations. *Organization Science, 11*(4), 404–428.
 - Pentland, B. T., & Feldman, M. S. (2005). Organizational routines as a unit of analysis. *Industrial and Corporate Change, 14*(5), 793–815.
@@ -271,8 +272,8 @@ Most organisations are treating AI as a question of tools and use cases. This pa
 - Uhl-Bien, M., Marion, R., & McKelvey, B. (2007). Complexity leadership theory. *The Leadership Quarterly, 18*(4), 298–318.
 - Vial, G. (2019). Understanding digital transformation: A review and a research agenda. *Journal of Strategic Information Systems, 28*(2), 118–144.
 - von Krogh, G. (2018). Artificial intelligence in organizations: New opportunities for phenomenon-based theorizing. *Academy of Management Discoveries, 4*(4), 404–409.
-- Weick, K. E., & Quinn, R. E. (1999). Organizational change and development. *Annual Review of Psychology, 50*, 361–386.
-- Wessel, L., Baiyere, A., Ologeanu-Taddei, R., Cha, J., & Blegind Jensen, T. (2021). Unpacking the difference between digital transformation and IT-enabled organizational transformation. *Journal of the Association for Information Systems, 22*(1), 102–129.
+- Weick, K. E., & Quinn, R. E. (1999). Organizational change and development. *Annual Review of Psychology, 50*, 361–386. [doi.org/10.1146/annurev.psych.50.1.361](https://doi.org/10.1146/annurev.psych.50.1.361)
+- Wessel, L., Baiyere, A., Ologeanu-Taddei, R., Cha, J., & Blegind Jensen, T. (2021). Unpacking the difference between digital transformation and IT-enabled organizational transformation. *Journal of the Association for Information Systems, 22*(1), 102–129. [doi.org/10.17705/1jais.00655](https://doi.org/10.17705/1jais.00655)
 
 <p class="note"><small>(Note to myself: references compiled from my own knowledge; check volumes and page numbers against the original sources before formal submission.)</small></p>
 

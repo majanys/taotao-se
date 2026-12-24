@@ -1,0 +1,32 @@
+---
+// 中文栏目页：只列中文文章，和 /topics/ 的英文页互相关联。
+import Base from '../../../layouts/Base.astro';
+import PostList from '../../../components/PostList.astro';
+import { SITE, PILLARS, type PillarKey } from '../../../site.config';
+import { getPosts } from '../../../lib/posts';
+
+export function getStaticPaths() {
+  return Object.keys(PILLARS).map((pillar) => ({ params: { pillar } }));
+}
+const key = Astro.params.pillar as PillarKey;
+const p = PILLARS[key];
+const posts = (await getPosts('zh')).filter((x) => x.data.pillar === key);
+const page = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: p.zh,
+  description: p.blurbZh,
+  url: `${SITE.url}/zh/topics/${key}/`,
+  inLanguage: 'zh-Hans',
+  author: { '@id': `${SITE.url}/#person` },
+};
+---
+<Base lang="zh" title={p.zh} description={p.blurbZh} jsonld={[page]} alternates={[{ lang: 'en', href: `/topics/${key}/` }]} nav="writing">
+  <section class="wrap post-head read">
+    <span class="pill" lang="en">{p.name}</span>
+    <h1>{p.zh}</h1>
+    <p class="lede">{p.blurbZh}</p>
+  </section>
+  <section class="wrap"><PostList posts={posts} empty="这个栏目还没有中文文章。" /></section>
+  <div style="height:64px"></div>
+</Base>

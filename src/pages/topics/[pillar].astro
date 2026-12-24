@@ -23,7 +23,7 @@ const page = {
   author: { '@id': `${SITE.url}/#person` },
 };
 ---
-<Base title={p.name} description={p.blurb} jsonld={[page]} nav="writing">
+<Base title={p.name} description={p.blurb} jsonld={[page]} alternates={[{ lang: 'zh', href: `/zh/topics/${key}/` }]} nav="writing">
   <section class="wrap post-head read">
     <span class="pill" lang="zh-Hans">{p.zh}</span>
     <h1>{p.name}</h1>

@@ -12,6 +12,10 @@ interface Props {
   jsonld?: Record<string, unknown>[];
   nav?: string;
   image?: string;
+  /** Use the title exactly as given, without the name added at the end. */
+  exactTitle?: boolean;
+  /** Shorter title for search results; the visible headline stays as it is. */
+  seoTitle?: string;
 }
 
 const {
@@ -23,10 +27,13 @@ const {
   jsonld = [],
   nav = '',
   image,
+  exactTitle = false,
+  seoTitle,
 } = Astro.props;
 const ogImage = new URL(image ?? '/ma-tao.jpg', SITE.url).href;
 
-const fullTitle = title ? `${title} · ${SITE.name}` : SITE.title;
+const suffix = type === 'article' ? SITE.fullName : SITE.displayName;
+const fullTitle = !title ? SITE.title : exactTitle ? title : `${seoTitle ?? title} · ${suffix}`;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 
 // Site-wide identity for search engines and AI assistants (GEO).
@@ -50,7 +57,8 @@ const website = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   '@id': `${SITE.url}/#website`,
-  name: SITE.name,
+  name: SITE.displayName,
+  alternateName: [SITE.name, SITE.fullName],
   url: `${SITE.url}/`,
   inLanguage: ['en', 'zh-Hans'],
   author: { '@id': `${SITE.url}/#person` },
@@ -80,7 +88,7 @@ const home = lang === 'zh' ? '/zh/' : '/';
     <meta property="og:title" content={title ?? SITE.title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:site_name" content={SITE.displayName} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:image" content={ogImage} />

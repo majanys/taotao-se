@@ -6,7 +6,7 @@ import { SITE, PILLARS } from '../../site.config';
 import { getPosts } from '../../lib/posts';
 const posts = await getPosts('zh');
 ---
-<Base lang="zh" title="中文" description="Taotao 的中文文章：AI 转型、观察与想法。" nav="writing">
+<Base lang="zh" title="Tao Ma (Taotao) · AI 转型、观察与想法" exactTitle alternates={[{ lang: 'en', href: '/' }]} description="Taotao 的中文文章：AI 转型、观察与想法。" nav="writing">
   <section class="wrap hero">
     <div>
       <h1>AI 转型、观察与想法。</h1>
@@ -18,7 +18,7 @@ const posts = await getPosts('zh');
   <section class="wrap" aria-label="栏目">
     <div class="pillars">
       {Object.entries(PILLARS).map(([key, p]) => (
-        <a class="pillar" href={`/topics/${key}/`}>
+        <a class="pillar" href={`/zh/topics/${key}/`}>
           <span class="zh">{p.name}</span>
           <h3>{p.zh}</h3>
         </a>

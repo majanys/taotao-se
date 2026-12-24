@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { render } from 'astro:content';
 import { SITE, PILLARS } from '../site.config';
 import PostList from './PostList.astro';
+import { VIDEOS } from '../data/videos';
 import { getPosts, slugOf, langOf, urlOf, fmtDate, iso, translationOf, readingMinutes, type Post } from '../lib/posts';
 
 interface Props { post: Post }
@@ -74,6 +75,10 @@ const t = lang === 'zh'
   : { pub: 'Published', upd: 'Updated', min: `${mins} min read`, other: '阅读中文版', toc: 'In this piece' };
 const siblings = await getPosts(lang);
 const related = d.related.flatMap((s) => siblings.filter((p) => slugOf(p) === s));
+// Video series drawn from this essay: every episode in this language whose `article` is this page.
+const episodes = VIDEOS.filter((v) => v.ep && v.lang === lang && v.article === urlOf(post)).sort((a, b) => a.ep! - b.ep!);
+const hasSeries = episodes.length > 1;
+const videosHref = (id: string) => `${lang === 'zh' ? '/zh' : ''}/videos/?lang=${lang}#${id}`;
 const h2s = headings.filter((h) => h.depth === 2);
 ---
 <Base
@@ -99,6 +104,11 @@ const h2s = headings.filter((h) => h.depth === 2);
         <span>{t.min}</span>
         {other && <a href={urlOf(other)} lang={lang === 'zh' ? 'en' : 'zh-Hans'}>{t.other}</a>}
       </div>
+      {hasSeries && (
+        <p class="vhint">
+          {lang === 'zh' ? '不想读长文？这篇也有视频版，' : 'Rather watch? This essay is also '}<a href={videosHref(episodes[0].series)}>{lang === 'zh' ? `共 ${episodes.length} 集` : `a series of ${episodes.length} short videos`}</a>{lang === 'zh' ? '。' : '.'}
+        </p>
+      )}
     </header>
     {ytId && (
       <div class="read" style="position:relative;padding-top:56.25%;margin:0 auto 32px;">
@@ -115,6 +125,12 @@ const h2s = headings.filter((h) => h.depth === 2);
     <div class="prose read">
       <Content />
     </div>
+    {hasSeries && (
+      <aside class="read vlist" aria-labelledby="watch">
+        <h2 id="watch">{lang === 'zh' ? '看视频版' : 'Watch the video version'}</h2>
+        <ol>{episodes.map((v) => <li value={v.ep}><a href={videosHref(v.id)}>{v.title}</a></li>)}</ol>
+      </aside>
+    )}
     {d.tags.length > 0 && (
       <div class="tags read">{d.tags.map((tag) => <span>{tag}</span>)}</div>
     )}

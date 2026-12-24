@@ -236,3 +236,10 @@ p { margin: 0 0 1.1em; }
 .vnote { margin: 8px 0 0; font-size: 15px; }
 .vlinks { display: flex; gap: 14px; flex-wrap: wrap; margin: 8px 0 0; font-size: 14px; font-weight: 600; }
 .vlinks:empty { display: none; }
+.vseries, .vcard { scroll-margin-top: 88px; }
+.vhint { color: var(--muted); font-size: 15px; margin: 14px 0 0; }
+.vlist { margin-top: 40px; border-top: 1px solid var(--rule); padding-top: 20px; }
+.vlist h2 { font-size: 20px; margin: 0 0 10px; }
+.vlist ol { margin: 0; padding-left: 2.2em; font-size: 16px; }
+.vlist li { margin: 6px 0; }
+.vlist li::marker { color: var(--muted); }

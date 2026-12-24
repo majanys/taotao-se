@@ -16,12 +16,12 @@ const langs = [...new Set(VIDEOS.flatMap((v) => v.lang ?? []))];
   </div>
 )}
 {groups.map((g) => (
-  <section class="vseries">
+  <section class="vseries" id={g.key}>
     <div class="sechead"><h2>{zh ? g.s.zh : g.s.en}</h2></div>
     <p class="vblurb">{zh ? g.s.blurbZh : g.s.blurb}</p>
     <ul class="vgrid">
       {g.items.map((v) => (
-        <li class="vcard" data-lang={[v.lang, ...(v.alsoIn ?? [])].filter(Boolean).join(' ')}>
+        <li class="vcard" id={v.id} data-lang={[v.lang, ...(v.alsoIn ?? [])].filter(Boolean).join(' ')}>
           <div class="vframe">
             {v.youtube ? (
               <iframe src={`https://www.youtube-nocookie.com/embed/${v.youtube}`} title={v.title} loading="lazy"
@@ -52,10 +52,19 @@ const langs = [...new Set(VIDEOS.flatMap((v) => v.lang ?? []))];
 ))}
 <script>
   const bar = document.querySelector('.vfilter');
-  bar?.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest('button'); if (!b) return;
+  const apply = (b: HTMLButtonElement) => {
     const l = b.dataset.lang;
-    bar.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    bar?.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     document.querySelectorAll<HTMLElement>('.vcard').forEach((c) => { c.hidden = l !== 'all' && !c.dataset.lang?.split(' ').includes(l ?? ''); });
+  };
+  bar?.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button'); if (b) apply(b);
   });
+  // Essays link here as ?lang=zh#series: preselect the language, then go to the target.
+  const want = new URLSearchParams(location.search).get('lang');
+  const start = [...(bar?.querySelectorAll('button') ?? [])].find((b) => b.dataset.lang === want);
+  if (start) {
+    apply(start);
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
 </script>

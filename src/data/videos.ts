@@ -10,6 +10,7 @@ export interface Video {
   id: string;
   series: keyof typeof SERIES;
   lang?: VideoLang;       // leave out until the spoken language is confirmed
+  alsoIn?: VideoLang[];   // further languages to list it under, e.g. burned-in subtitles
   title: string;          // in the video's own language
   titleEn?: string;       // English gloss, shown under non-English titles
   ep?: number;            // episode number within the series
@@ -60,9 +61,17 @@ export const SERIES = {
 
 export const VIDEOS: Video[] = [
   {
-    id: 'my-2026', series: 'year-in-review',
+    id: 'letter-to-myself-sv', series: 'sweden', lang: 'sv', alsoIn: ['en'],
+    title: 'Till dig som nyss kom, och som blev kvar',
+    titleEn: 'To you who just arrived, and who stayed',
+    date: '2026-12-24', duration: '2:48', youtube: '9-H1xVdj9Zo',
+    note: 'A letter to myself after sixteen years in Sweden. In Swedish, with Swedish and English subtitles.',
+    noteZh: '在瑞典十六年，写给自己的一封信。瑞典语配音，瑞典语和英文双语字幕。',
+  },
+  {
+    id: 'my-2026', series: 'year-in-review', lang: 'en',
     title: 'My 2026: Traces of a Life Lived',
-    date: '2026-12-24', youtube: 'k-7vRpHHsA4',
+    date: '2026-12-24', duration: '15:09', youtube: 'k-7vRpHHsA4',
   },
   {
     id: 'south-sweden-zh', series: 'sweden', lang: 'zh',

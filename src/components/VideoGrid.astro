@@ -21,7 +21,7 @@ const langs = [...new Set(VIDEOS.flatMap((v) => v.lang ?? []))];
     <p class="vblurb">{zh ? g.s.blurbZh : g.s.blurb}</p>
     <ul class="vgrid">
       {g.items.map((v) => (
-        <li class="vcard" data-lang={v.lang}>
+        <li class="vcard" data-lang={[v.lang, ...(v.alsoIn ?? [])].filter(Boolean).join(' ')}>
           <div class="vframe">
             {v.youtube ? (
               <iframe src={`https://www.youtube-nocookie.com/embed/${v.youtube}`} title={v.title} loading="lazy"
@@ -31,7 +31,7 @@ const langs = [...new Set(VIDEOS.flatMap((v) => v.lang ?? []))];
             ) : v.poster ? <img src={v.poster} alt="" loading="lazy" /> : null}
           </div>
           <div class="vmeta">
-            {v.lang && <span class="vtag">{zh ? LANG_LABEL[v.lang].zh : LANG_LABEL[v.lang].en}</span>}
+            {[v.lang, ...(v.alsoIn ?? [])].map((l) => l && <span class="vtag">{zh ? LANG_LABEL[l].zh : LANG_LABEL[l].en}</span>)}
             {v.ep && <span>{zh ? `第 ${v.ep} 集` : `Ep. ${v.ep}`}</span>}
             {v.duration && <span>{v.duration}</span>}
             <time datetime={v.date}>{v.date}</time>
@@ -56,6 +56,6 @@ const langs = [...new Set(VIDEOS.flatMap((v) => v.lang ?? []))];
     const b = (e.target as HTMLElement).closest('button'); if (!b) return;
     const l = b.dataset.lang;
     bar.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    document.querySelectorAll<HTMLElement>('.vcard').forEach((c) => { c.hidden = l !== 'all' && c.dataset.lang !== l; });
+    document.querySelectorAll<HTMLElement>('.vcard').forEach((c) => { c.hidden = l !== 'all' && !c.dataset.lang?.split(' ').includes(l ?? ''); });
   });
 </script>

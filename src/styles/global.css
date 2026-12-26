@@ -58,6 +58,7 @@ img, svg { max-width: 100%; height: auto; }
 .nav a { text-decoration: none; padding: 10px 0; color: var(--muted); }
 .nav a:hover, .nav a[aria-current='page'] { color: var(--ink); }
 .nav a[aria-current='page'] { box-shadow: inset 0 -2px var(--accent); }
+@media (max-width: 480px) { .nav { gap: 4px 10px; font-size: 14px; } }
 
 /* type */
 h1, h2, h3 { font-weight: 800; letter-spacing: -.02em; line-height: 1.1; text-wrap: balance; margin: 0 0 .5em; }
@@ -243,3 +244,18 @@ p { margin: 0 0 1.1em; }
 .vlist ol { margin: 0; padding-left: 2.2em; font-size: 16px; }
 .vlist li { margin: 6px 0; }
 .vlist li::marker { color: var(--muted); }
+
+/* newsletter */
+.nfor { margin: 0 0 32px; max-width: 60ch; }
+.nfor h2 { margin: 0 0 8px; font-size: 22px; }
+.nfor p { margin: 0; }
+.ntracks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ntracks h2 { margin: 0 0 8px; font-size: 22px; }
+.nlangs { color: var(--muted); max-width: 60ch; margin: 8px 0 0; }
+.nsoon { background: var(--panel); border-radius: 10px; padding: 24px 28px; margin-top: 32px; }
+.nsoon h2 { margin: 0 0 8px; font-size: 22px; }
+.nsoon p { margin: 0 0 6px; max-width: 60ch; }
+@media (max-width: 640px) {
+  .ntracks { grid-template-columns: 1fr; }
+  .ntracks .pillar + .pillar { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+}

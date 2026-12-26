@@ -1,7 +1,8 @@
 ---
-import { VIDEOS, SERIES, LANG_LABEL } from '../data/videos';
-interface Props { lang?: 'en' | 'zh' }
-const { lang = 'en' } = Astro.props;
+import { videosFor, SERIES, LANG_LABEL } from '../data/videos';
+interface Props { lang?: 'en' | 'zh'; page?: 'videos' | 'newsletter' }
+const { lang = 'en', page = 'videos' } = Astro.props;
+const VIDEOS = videosFor(page);
 const zh = lang === 'zh';
 const order = Object.keys(SERIES) as (keyof typeof SERIES)[];
 const groups = order

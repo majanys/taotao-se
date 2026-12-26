@@ -30,9 +30,18 @@ export interface Video {
 // `alsoIn` on a series lists all its videos under a further language in the filter,
 // without tagging them with it (e.g. Swedish lessons made for Chinese speakers).
 export const SERIES: Record<
-  'year-in-review' | 'ai-in-practice' | 'swedish-at-work' | 'sweden' | 'just-for-fun' | 'body-consciousness-soul',
+  'ai-newsletter' | 'year-in-review' | 'ai-in-practice' | 'swedish-at-work' | 'sweden' | 'just-for-fun' | 'body-consciousness-soul',
   { en: string; zh: string; blurb: string; blurbZh: string; alsoIn?: VideoLang[] }
 > = {
+  // Shown on /newsletter/ and /zh/newsletter/, not on the videos page.
+  // One entry per issue and language, without `ep`: the newest issue comes first.
+  // AI newsletter 单独一页：每期每种语言加一条，series 填 'ai-newsletter'，不填 ep。
+  'ai-newsletter': {
+    en: 'What did AI do this week?',
+    zh: '这周 AI 干了啥？',
+    blurb: 'Weekly AI news on video, in Chinese and in Swedish with Swedish and English subtitles.',
+    blurbZh: '每周 AI 新闻视频，有中文版，也有配瑞典语和英语字幕的瑞典语版。',
+  },
   'year-in-review': {
     en: 'Year in review',
     zh: '年度回顾',
@@ -329,3 +338,8 @@ export const LANG_LABEL: Record<VideoLang, { en: string; zh: string }> = {
   en: { en: 'English', zh: '英文' },
   sv: { en: 'Swedish', zh: '瑞典语' },
 };
+
+export type SeriesKey = keyof typeof SERIES;
+/** The newsletter has its own page; everything else belongs on the videos page. */
+export const videosFor = (page: 'videos' | 'newsletter') =>
+  VIDEOS.filter((v) => (v.series === 'ai-newsletter') === (page === 'newsletter'));

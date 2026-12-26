@@ -1,15 +1,15 @@
 // VideoObject structured data for the video pages, built from src/data/videos.ts.
 // 视频页的结构化数据，自动从视频列表生成。
 import { SITE } from '../site.config';
-import { VIDEOS, SERIES } from '../data/videos';
+import { videosFor, SERIES } from '../data/videos';
 
 const isoDuration = (d: string) => {
   const [m, s] = d.split(':').map(Number);
   return `PT${m}M${s}S`;
 };
 
-export const videoSchema = (lang: 'en' | 'zh') =>
-  VIDEOS.filter((v) => v.youtube || (v.file && v.poster)).map((v) => ({
+export const videoSchema = (lang: 'en' | 'zh', page: 'videos' | 'newsletter' = 'videos') =>
+  videosFor(page).filter((v) => v.youtube || (v.file && v.poster)).map((v) => ({
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
     name: v.title,

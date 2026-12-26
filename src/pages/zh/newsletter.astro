@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { videoSchema } from '../../lib/videoSchema';
+---
+<Base lang="zh" title="AI Newsletter（北欧职场）：这周 AI 干了啥？" description="Tao Ma 的每周 AI 新闻视频，写给在北欧大公司工作的人和用 AI 做内容的人：北欧大公司里的 AI、欧盟《人工智能法案》、内容创作与物理 AI。有中文版和瑞典语版。" alternates={[{ lang: 'en', href: '/newsletter/' }]} jsonld={videoSchema('zh', 'newsletter')} nav="newsletter">
+  <Newsletter lang="zh" />
+</Base>

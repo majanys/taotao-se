@@ -66,8 +66,8 @@ const website = {
 const graph = [person, website, ...jsonld];
 
 const t = lang === 'zh'
-  ? { writing: '文章', videos: '视频', cv: '简历', about: '关于', other: 'English', otherHref: '/' }
-  : { writing: 'Writing', videos: 'Videos', cv: 'CV', about: 'About', other: '中文', otherHref: '/zh/' };
+  ? { writing: '文章', videos: '视频', newsletter: 'AI Newsletter', cv: '简历', about: '关于', other: 'English', otherHref: '/' }
+  : { writing: 'Writing', videos: 'Videos', newsletter: 'AI Newsletter', cv: 'CV', about: 'About', other: '中文', otherHref: '/zh/' };
 const otherHref = alternates[0]?.href ?? t.otherHref;
 const home = lang === 'zh' ? '/zh/' : '/';
 ---
@@ -104,6 +104,7 @@ const home = lang === 'zh' ? '/zh/' : '/';
         <nav class="nav" aria-label="Main">
           <a href={lang === 'zh' ? '/zh/' : '/writing/'} aria-current={nav === 'writing' ? 'page' : undefined}>{t.writing}</a>
           <a href={lang === 'zh' ? '/zh/videos/' : '/videos/'} aria-current={nav === 'videos' ? 'page' : undefined}>{t.videos}</a>
+          <a href={lang === 'zh' ? '/zh/newsletter/' : '/newsletter/'} aria-current={nav === 'newsletter' ? 'page' : undefined}>{t.newsletter}</a>
           <a href={lang === 'zh' ? '/zh/cv/' : '/cv/'} aria-current={nav === 'cv' ? 'page' : undefined}>{t.cv}</a>
           <a href={lang === 'zh' ? '/zh/about/' : '/about/'} aria-current={nav === 'about' ? 'page' : undefined}>{t.about}</a>
           <a href={otherHref} lang={lang === 'zh' ? 'en' : 'zh-Hans'}>{t.other}</a>

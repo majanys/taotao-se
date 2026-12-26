@@ -1,5 +1,6 @@
 ---
 import VideoGrid from './VideoGrid.astro';
+import Subscribe from './Subscribe.astro';
 import { videosFor } from '../data/videos';
 interface Props { lang?: 'en' | 'zh' }
 const { lang = 'en' } = Astro.props;
@@ -44,6 +45,7 @@ const t = zh
   </div>
   <p class="nlangs">{t.langs}</p>
 </section>
+<Subscribe lang={lang} />
 <section class="wrap vwrap">
   {hasIssues ? <VideoGrid lang={lang} page="newsletter" /> : (
     <div class="nsoon">

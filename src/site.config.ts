@@ -36,6 +36,11 @@ export const SITE = {
   ] as string[],
 };
 
+// Newsletter sign-up: one Kit (kit.com) form per language, so the mail can match.
+// The number is in the form's address in Kit. Empty = no form on the page.
+// 邮件订阅：Kit 里每种语言一个表单，填表单编号；空着就不显示。
+export const KIT_FORMS: Record<'en' | 'zh', string> = { en: '', zh: '' };
+
 export const PILLARS = {
   'ai-transformation': {
     name: 'AI transformation',

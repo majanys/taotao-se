@@ -1,0 +1,53 @@
+---
+// Plain HTML form that posts to Kit: no third-party script or cookie on this site.
+import { KIT_FORMS, SITE } from '../site.config';
+interface Props { lang?: 'en' | 'zh' }
+const { lang = 'en' } = Astro.props;
+const id = KIT_FORMS[lang];
+const t = lang === 'zh'
+  ? {
+      h: '用邮件订阅', p: '2027 年 1 月起，每周一封：一张封面图、三个要点，和当周视频的链接。免费，随时可以退订。',
+      label: '你的邮箱', btn: '订阅',
+      after: '提交以后，你会收到一封确认邮件。点了里面的确认按钮，订阅才生效。',
+      sum: '你的邮箱会怎样使用',
+      notes: [
+        '只用来给你发这份 newsletter，不会卖给别人，也不会用来发别的广告。',
+        '名单由美国的邮件服务商 Kit 保存和发送。Kit 会记录你的邮箱、订阅时间和大致位置，以及邮件有没有被打开、链接有没有被点击。',
+        '每封邮件底部都有退订链接，点一下就停。',
+      ],
+      del: '想查看或删除你的资料，写信到',
+    }
+  : {
+      h: 'Get it by email', p: 'One email a week from January 2027: a cover picture, three points and a link to the video. Free, and you can leave at any time.',
+      label: 'Your email', btn: 'Subscribe',
+      after: 'You will get an email asking you to confirm. Your subscription starts when you click the button in it.',
+      sum: 'How your email address is used',
+      notes: [
+        'Only to send you this newsletter. It is never sold or used for other advertising.',
+        'Kit, an email service in the USA, stores the list and sends the emails. It records your address, when you signed up, your approximate location, and whether emails are opened and links clicked.',
+        'Every email has an unsubscribe link at the bottom. One click and it stops.',
+      ],
+      del: 'To see or delete your data, write to',
+    };
+---
+{id && (
+  <section class="wrap" id="subscribe">
+    <div class="nsub">
+      <h2>{t.h}</h2>
+      <p>{t.p}</p>
+      <form action={`https://app.kit.com/forms/${id}/subscriptions`} method="post">
+        <label for="sub-email">{t.label}</label>
+        <div class="row">
+          <input id="sub-email" type="email" name="email_address" required autocomplete="email" />
+          <button class="btn" type="submit">{t.btn}</button>
+        </div>
+      </form>
+      <p class="fine">{t.after}</p>
+      <details class="fine">
+        <summary>{t.sum}</summary>
+        <ul>{t.notes.map((n) => <li>{n}</li>)}</ul>
+        <p>{t.del} <a href={`mailto:${SITE.email}`}>{SITE.email}</a>{lang === 'zh' ? '。' : '.'}</p>
+      </details>
+    </div>
+  </section>
+)}

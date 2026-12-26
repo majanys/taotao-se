@@ -33,14 +33,14 @@ export const SERIES: Record<
   'ai-newsletter' | 'year-in-review' | 'ai-in-practice' | 'swedish-at-work' | 'sweden' | 'just-for-fun' | 'body-consciousness-soul',
   { en: string; zh: string; blurb: string; blurbZh: string; alsoIn?: VideoLang[] }
 > = {
-  // Shown on /newsletter/ and /zh/newsletter/, not on the videos page.
+  // Shown on /newsletter/ and /zh/newsletter/, and as a group on the videos page.
   // One entry per issue and language, without `ep`: the newest issue comes first.
   // AI newsletter 单独一页：每期每种语言加一条，series 填 'ai-newsletter'，不填 ep。
   'ai-newsletter': {
     en: 'What did AI do this week?',
     zh: '这周 AI 干了啥？',
-    blurb: 'Weekly AI news on video, in Chinese and in Swedish with Swedish and English subtitles.',
-    blurbZh: '每周 AI 新闻视频，有中文版，也有配瑞典语和英语字幕的瑞典语版。',
+    blurb: 'AI news for people who work in the Nordics. The review of 2026 is out, and a short video follows every week from January 2027.',
+    blurbZh: '写给北欧职场人的 AI 新闻。2026 年终总结已经上线，2027 年 1 月起每周一期短视频。',
   },
   'year-in-review': {
     en: 'Year in review',
@@ -82,6 +82,29 @@ export const SERIES: Record<
 } as const;
 
 export const VIDEOS: Video[] = [
+  {
+    id: 'newsletter-2026-zh', series: 'ai-newsletter', lang: 'zh',
+    title: '2026 北欧职场 AI 关注点：AI 入职了，谁来当它的主管？',
+    titleEn: 'AI at Work in the Nordics 2026: Who Manages the AI Agents?',
+    date: '2026-12-26', duration: '6:41', youtube: 'VyJQ43mjjsQ',
+    note: 'The 2026 review in Chinese: Copilot billed by usage, agents without a manager, the EU AI Act, and what changed for creators.',
+    noteZh: '2026 年终总结：Copilot 按用量收费，AI 智能体归谁管，欧盟 AI Act 的进度，以及做内容的人该看什么。',
+  },
+  {
+    id: 'newsletter-2026-en', series: 'ai-newsletter', lang: 'en',
+    title: 'AI at Work in the Nordics 2026: Who Manages the AI Agents?',
+    date: '2026-12-26', duration: '7:18', youtube: 'VL-xMxeL578',
+    note: 'The 2026 review: Copilot billed by usage, agents without a manager, the EU AI Act, and what changed for creators. Plus two settings worth checking today.',
+    noteZh: '2026 年终总结的英语版。',
+  },
+  {
+    id: 'newsletter-2026-sv', series: 'ai-newsletter', lang: 'sv', alsoIn: ['en'],
+    title: 'AI på jobbet 2026: vem är chef för AI-agenten?',
+    titleEn: "AI at work 2026: who is the AI agent's manager?",
+    date: '2026-12-26', duration: '7:41', youtube: 'nf3YUqQt2fI',
+    note: 'The 2026 review in Swedish, with Swedish and English subtitles, and three Swedish expressions to learn at the end.',
+    noteZh: '2026 年终总结的瑞典语版，配瑞典语和英语字幕，结尾还教三个瑞典语表达。',
+  },
   {
     id: 'broken-glass-zh', series: 'just-for-fun', lang: 'zh',
     title: '玻璃碎了，我也破防了😂',
@@ -340,6 +363,6 @@ export const LANG_LABEL: Record<VideoLang, { en: string; zh: string }> = {
 };
 
 export type SeriesKey = keyof typeof SERIES;
-/** The newsletter has its own page; everything else belongs on the videos page. */
+/** The newsletter page shows its own series; the videos page shows everything. */
 export const videosFor = (page: 'videos' | 'newsletter') =>
-  VIDEOS.filter((v) => (v.series === 'ai-newsletter') === (page === 'newsletter'));
+  page === 'videos' ? VIDEOS : VIDEOS.filter((v) => v.series === 'ai-newsletter');

@@ -6,7 +6,7 @@ const VIDEOS = videosFor(page);
 const zh = lang === 'zh';
 const order = Object.keys(SERIES) as (keyof typeof SERIES)[];
 const groups = order
-  .map((k) => ({ key: k, s: SERIES[k], items: VIDEOS.filter((v) => v.series === k).sort((a, b) => (a.ep ?? 0) - (b.ep ?? 0) || b.date.localeCompare(a.date)) }))
+  .map((k) => ({ key: k, s: SERIES[k], items: VIDEOS.filter((v) => v.series === k).sort((a, b) => (a.ep ?? 0) - (b.ep ?? 0) || b.date.localeCompare(a.date) || Number(b.lang === lang) - Number(a.lang === lang)) }))
   .filter((g) => g.items.length);
 const langs = [...new Set(VIDEOS.flatMap((v) => v.lang ?? []))];
 ---

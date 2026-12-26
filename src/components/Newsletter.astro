@@ -15,7 +15,7 @@ const t = zh
         ['内容创作与物理 AI', '公司、个人和一人公司怎样用 AI 做内容，还有 3D、仿真、机器人、游戏和电影：它们正在连成一片。'],
       ],
       forWhom: ['写给谁看', '在北欧大公司里工作、想知道 AI 会怎样改变自己工作的人；也写给用 AI 做内容的人，不管是在公司里，还是一个人单干。'],
-      langs: '每期有两个版本：中文版，和瑞典语版。瑞典语版配瑞典语和英语字幕，看新闻的同时，也能顺便学瑞典语。',
+      langs: '每期都有中文版和瑞典语版。瑞典语版配瑞典语和英语字幕，看新闻的同时，也能顺便学瑞典语。2026 年终总结还有英语版。',
       soon: '第一期正在制作',
       soonText: '先从 2026 年度回顾开始：这一年 AI 到底变了什么。每周一期从 2027 年 1 月开始。',
       meanwhile: '在那之前，可以先看看', videos: '我的其他视频', href: '/zh/videos/',
@@ -28,7 +28,7 @@ const t = zh
         ['Content creation and physical AI', 'How companies, individuals and one-person businesses create with AI, and how 3D, simulation, robots, games and film are growing into one field.'],
       ],
       forWhom: ['Who it is for', 'People who work in larger companies in the Nordics and want to know how AI will change their work. And people who create content with AI, in a company or on their own.'],
-      langs: 'Every issue comes in two versions: one in Chinese, and one in Swedish with Swedish and English subtitles, so you can pick up some Swedish along with the news.',
+      langs: 'Every issue comes in Chinese and in Swedish, the Swedish one with Swedish and English subtitles, so you can pick up some Swedish along with the news. The review of 2026 is also in English.',
       soon: 'The first issue is in production',
       soonText: 'It starts with a review of 2026: what AI really changed this year. Weekly issues follow from January 2027.',
       meanwhile: 'Until then, have a look at', videos: 'my other videos', href: '/videos/',
@@ -40,12 +40,7 @@ const t = zh
 </section>
 <section class="wrap">
   <div class="nfor"><h2>{t.forWhom[0]}</h2><p>{t.forWhom[1]}</p></div>
-  <div class="pillars ntracks">
-    {t.tracks.map(([h, p]) => <div class="pillar"><h2>{h}</h2><p>{p}</p></div>)}
-  </div>
-  <p class="nlangs">{t.langs}</p>
 </section>
-<Subscribe lang={lang} />
 <section class="wrap vwrap">
   {hasIssues ? <VideoGrid lang={lang} page="newsletter" /> : (
     <div class="nsoon">
@@ -55,4 +50,11 @@ const t = zh
     </div>
   )}
 </section>
+<section class="wrap" style="margin-top:48px">
+  <div class="pillars ntracks">
+    {t.tracks.map(([h, p]) => <div class="pillar"><h2>{h}</h2><p>{p}</p></div>)}
+  </div>
+  <p class="nlangs">{t.langs}</p>
+</section>
+<Subscribe lang={lang} />
 <div style="height:64px"></div>

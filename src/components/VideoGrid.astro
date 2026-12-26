@@ -21,7 +21,7 @@ const langs = [...new Set(VIDEOS.flatMap((v) => v.lang ?? []))];
     <p class="vblurb">{zh ? g.s.blurbZh : g.s.blurb}</p>
     <ul class="vgrid">
       {g.items.map((v) => (
-        <li class="vcard" id={v.id} data-lang={[v.lang, ...(v.alsoIn ?? [])].filter(Boolean).join(' ')}>
+        <li class="vcard" id={v.id} data-lang={[...new Set([v.lang, ...(v.alsoIn ?? []), ...(g.s.alsoIn ?? [])])].filter(Boolean).join(' ')}>
           <div class="vframe">
             {v.youtube ? (
               <iframe src={`https://www.youtube-nocookie.com/embed/${v.youtube}`} title={v.title} loading="lazy"
@@ -37,7 +37,7 @@ const langs = [...new Set(VIDEOS.flatMap((v) => v.lang ?? []))];
             <time datetime={v.date}>{v.date}</time>
           </div>
           <h3 lang={v.lang === 'zh' ? 'zh-Hans' : v.lang}>{v.title}</h3>
-          {v.titleEn && v.lang !== 'en' && <p class="vgloss">{v.titleEn}</p>}
+          {zh && v.titleZh ? <p class="vgloss" lang="zh-Hans">{v.titleZh}</p> : v.titleEn && v.lang !== 'en' && <p class="vgloss">{v.titleEn}</p>}
           {(zh ? v.noteZh : v.note) && <p class="vnote">{zh ? v.noteZh : v.note}</p>}
           <p class="vlinks">
             {v.youtube && <a href={`https://www.youtube.com/watch?v=${v.youtube}`}>YouTube</a>}

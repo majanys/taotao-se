@@ -13,6 +13,7 @@ export interface Video {
   alsoIn?: VideoLang[];   // further languages to list it under, e.g. burned-in subtitles
   title: string;          // in the video's own language
   titleEn?: string;       // English gloss, shown under non-English titles
+  titleZh?: string;       // Chinese gloss, used instead of titleEn on the Chinese page
   ep?: number;            // episode number within the series
   date: string;           // YYYY-MM-DD
   duration?: string;      // m:ss
@@ -26,7 +27,12 @@ export interface Video {
   noteZh?: string;
 }
 
-export const SERIES = {
+// `alsoIn` on a series lists all its videos under a further language in the filter,
+// without tagging them with it (e.g. Swedish lessons made for Chinese speakers).
+export const SERIES: Record<
+  'year-in-review' | 'ai-in-practice' | 'swedish-at-work' | 'sweden' | 'just-for-fun' | 'body-consciousness-soul',
+  { en: string; zh: string; blurb: string; blurbZh: string; alsoIn?: VideoLang[] }
+> = {
   'year-in-review': {
     en: 'Year in review',
     zh: '年度回顾',
@@ -44,6 +50,7 @@ export const SERIES = {
     zh: '职场瑞典语',
     blurb: 'Short dialogues in workplace Swedish, with Swedish and English subtitles.',
     blurbZh: '职场常用瑞典语的短对话，配瑞典语和英语字幕。',
+    alsoIn: ['zh'],
   },
   'sweden': {
     en: 'Life in Sweden',
@@ -278,8 +285,24 @@ export const VIDEOS: Video[] = [
     article: '/writing/body-consciousness-soul-2026/',
   },
   {
+    id: 'swedish-at-work-ep5', series: 'swedish-at-work', lang: 'sv', alsoIn: ['en'],
+    title: 'Lite kortare', titleZh: '短一点点', ep: 5,
+    titleEn: 'A little shorter',
+    date: '2026-12-26', duration: '1:33', youtube: 'jfL3nGTKqsk',
+    note: 'Your boss says the slides could be "a little shorter". How much is that, and how do you ask?',
+    noteZh: '老板说“短一点点”，到底是短多少？学三句问清楚用的瑞典语。',
+  },
+  {
+    id: 'swedish-at-work-ep6', series: 'swedish-at-work', lang: 'sv', alsoIn: ['en'],
+    title: 'På svenska, tack', titleZh: '请说瑞典语', ep: 6,
+    titleEn: 'In Swedish, please',
+    date: '2026-12-26', duration: '1:39', youtube: 'l3mODwpDT7o',
+    note: 'You speak Swedish and they answer in English: how to switch back politely, with a taste of the Skåne dialect.',
+    noteZh: '你说瑞典语，对方偏要说英语，怎么客气地换回来？顺便听听斯科讷方言。',
+  },
+  {
     id: 'swedish-first-day', series: 'swedish-at-work', lang: 'sv', alsoIn: ['en'],
-    title: 'Första dagen',
+    title: 'Första dagen', titleZh: '第一天', ep: 2,
     titleEn: 'Your first day at work',
     date: '2026-12-24', duration: '1:05', youtube: 'G6BCYGD6wF0',
     note: 'Meeting your mentor, a tour of the office, setting up your computer and a new colleague.',
@@ -290,7 +313,7 @@ export const VIDEOS: Video[] = [
     series: 'swedish-at-work',
     lang: 'sv',
     alsoIn: ['en'],
-    title: 'Anställningsintervjun',
+    title: 'Anställningsintervjun', titleZh: '面试篇', ep: 1,
     titleEn: 'The job interview',
     date: '2026-12-23',
     duration: '1:45',

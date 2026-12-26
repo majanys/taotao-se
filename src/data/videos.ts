@@ -51,6 +51,12 @@ export const SERIES = {
     blurb: 'Swedish culture, people and everyday life, from someone who has lived here for more than sixteen years.',
     blurbZh: '在瑞典生活了十六年多，聊聊这里的文化、人和日常。',
   },
+  'just-for-fun': {
+    en: 'Just for fun',
+    zh: '轻松一刻',
+    blurb: 'Short, silly videos for a quick laugh.',
+    blurbZh: '搞笑小短片，看完笑一笑。',
+  },
   'body-consciousness-soul': {
     en: 'Body · Consciousness · Soul',
     zh: '身体 · 意识 · 魂',
@@ -60,6 +66,18 @@ export const SERIES = {
 } as const;
 
 export const VIDEOS: Video[] = [
+  {
+    id: 'broken-glass-zh', series: 'just-for-fun', lang: 'zh',
+    title: '玻璃碎了，我也破防了😂',
+    titleEn: 'The glass broke, and so did I',
+    date: '2026-12-26', youtube: 'a2bfAbNs6S4',
+  },
+  {
+    id: 'broken-glass-sv', series: 'just-for-fun', lang: 'sv',
+    title: 'Glaset gick i kras – och jag med 😂',
+    titleEn: 'The glass broke, and so did I',
+    date: '2026-12-26', youtube: 'XQhT-epMf9c',
+  },
   {
     id: 'letter-to-myself-sv', series: 'sweden', lang: 'sv', alsoIn: ['en'],
     title: 'Till dig som nyss kom, och som blev kvar',

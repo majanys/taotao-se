@@ -39,10 +39,10 @@ export const SITE = {
 // Newsletter sign-up: one Kit (kit.com) form per language, so the mail can match.
 // The number is in the form's address in Kit. Empty = no form on the page.
 // 邮件订阅：Kit 里每种语言一个表单，填表单编号；空着就不显示。
-export const KIT_FORMS: Record<'en' | 'zh', string> = { en: '10389224', zh: '' };
+export const KIT_FORMS: Record<'en' | 'zh', string> = { en: '10389224', zh: '10389204' };
 // Public contact address for the sign-up's privacy note. Empty = "reply to the email".
 // 隐私说明里公开的联系邮箱；空着就写“直接回复邮件”。
-export const NEWSLETTER_CONTACT: string = '';
+export const NEWSLETTER_CONTACT: string = 'unomajanys@gmail.com';
 
 export const PILLARS = {
   'ai-transformation': {

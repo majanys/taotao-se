@@ -1,6 +1,6 @@
 ---
 // Plain HTML form that posts to Kit: no third-party script or cookie on this site.
-import { KIT_FORMS, SITE } from '../site.config';
+import { KIT_FORMS, NEWSLETTER_CONTACT } from '../site.config';
 interface Props { lang?: 'en' | 'zh' }
 const { lang = 'en' } = Astro.props;
 const id = KIT_FORMS[lang];
@@ -15,7 +15,7 @@ const t = lang === 'zh'
         '名单由美国的邮件服务商 Kit 保存和发送。Kit 会记录你的邮箱、订阅时间和大致位置，以及邮件有没有被打开、链接有没有被点击。',
         '每封邮件底部都有退订链接，点一下就停。',
       ],
-      del: '想查看或删除你的资料，写信到',
+      del: '想查看或删除你的资料，写信到', reply: '想查看或删除你的资料，直接回复你收到的任何一封邮件就行。',
     }
   : {
       h: 'Get it by email', p: 'One email a week from January 2027: a cover picture, three points and a link to the video. Free, and you can leave at any time.',
@@ -27,7 +27,7 @@ const t = lang === 'zh'
         'Kit, an email service in the USA, stores the list and sends the emails. It records your address, when you signed up, your approximate location, and whether emails are opened and links clicked.',
         'Every email has an unsubscribe link at the bottom. One click and it stops.',
       ],
-      del: 'To see or delete your data, write to',
+      del: 'To see or delete your data, write to', reply: 'To see or delete your data, reply to any email you get from this newsletter.',
     };
 ---
 {id && (
@@ -46,7 +46,9 @@ const t = lang === 'zh'
       <details class="fine">
         <summary>{t.sum}</summary>
         <ul>{t.notes.map((n) => <li>{n}</li>)}</ul>
-        <p>{t.del} <a href={`mailto:${SITE.email}`}>{SITE.email}</a>{lang === 'zh' ? '。' : '.'}</p>
+        {NEWSLETTER_CONTACT
+          ? <p>{t.del} <a href={`mailto:${NEWSLETTER_CONTACT}`}>{NEWSLETTER_CONTACT}</a>{lang === 'zh' ? '。' : '.'}</p>
+          : <p>{t.reply}</p>}
       </details>
     </div>
   </section>

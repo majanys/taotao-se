@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import Seal from '../components/Seal.astro';
-import { SITE } from '../site.config';
+import { SITE, GOATCOUNTER } from '../site.config';
 
 interface Props {
   title?: string;
@@ -96,6 +96,7 @@ const home = lang === 'zh' ? '/zh/' : '/';
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — writing`} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+    {GOATCOUNTER && <script is:inline async src="/count.js" data-goatcounter={GOATCOUNTER}></script>}
   </head>
   <body>
     <header class="top">
@@ -118,6 +119,7 @@ const home = lang === 'zh' ? '/zh/' : '/';
       <div class="wrap">
         <span>© {new Date().getFullYear()} {SITE.fullName} · {SITE.location}</span>
         <span>{lang === 'zh' ? '观点仅代表个人。' : 'Views are my own.'}</span>
+        {GOATCOUNTER && <span>{lang === 'zh' ? '访问量用 GoatCounter 统计，不使用 cookie。' : 'Visits are counted with GoatCounter, without cookies.'}</span>}
         <div class="links">
           <a href="/rss.xml">RSS</a>
           {SITE.sameAs.map((u) => <a href={u} rel="me">{new URL(u).hostname.replace('www.', '')}</a>)}

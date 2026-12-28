@@ -7,6 +7,8 @@ pillar: ai-transformation
 tags: [AI transformation, organisational design, ByteDance, TikTok, operating model, capability platform, preliminary study]
 image: /images/capability-platform-en.jpg
 translationKey: capability-platforms-bytedance-reorganisation
+video: "https://www.youtube.com/watch?v=BNmPZ8-WfzI"
+videoTitle: "AI transformation: step one isn't buying tools. What ByteDance's reorganisation shows"
 related: [moving-the-channel-working-paper, ai-six-percent-what-they-do-right]
 faq:
   - q: "What did ByteDance change in its December 2026 reorganisation?"
@@ -30,6 +32,8 @@ sources:
     url: "https://blogs.microsoft.com/blog/2025/01/13/introducing-core-ai-platform-and-tools/"
   - name: "Siemens: strategy and ONE Tech Company"
     url: "https://www.siemens.com/global/en/home/company/about/strategy/overview.html"
+  - name: "McKinsey: The state of AI in 2026, August 2026"
+    url: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai"
   - name: "McKinsey: The state of AI, March 2025"
     url: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-how-organizations-are-rewiring-to-capture-value"
   - name: "BCG: The formula for agentic AI value (10-20-70)"
@@ -158,9 +162,9 @@ Each part of the argument finds support in published research from McKinsey, BCG
 
 | Argument | Evidence | Source |
 |---|---|---|
-| Vision and leadership come first | CEO oversight of AI governance is one of the factors most correlated with bottom-line impact from gen AI, and the most important at large companies; only 28% of companies have it | [McKinsey, 2025](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-how-organizations-are-rewiring-to-capture-value) |
+| Vision and leadership come first | About 6% of respondents are AI high performers, who attribute at least 5% of EBIT to AI; they are twice as likely as others to say their senior leaders demonstrate commitment to AI initiatives | [McKinsey, 2026](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai) |
 | Business direction first | AI leaders focus on a few big bets and on core business processes; transformation should be business-led | [BCG, 2024](https://web-assets.bcg.com/a5/37/be4ddf26420e95aa7107a35aae8d/bcg-wheres-the-value-in-ai.pdf); [BCG, 2025](https://www.bcg.com/publications/2025/agents-accelerate-next-wave-of-ai-value-creation) |
-| Redesign the work, not just add tools | Of 25 attributes tested, workflow redesign has the biggest effect on EBIT impact; only 21% of companies have done it | [McKinsey, 2025](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-how-organizations-are-rewiring-to-capture-value) |
+| Redesign the work, not just add tools | Nearly three-quarters of AI high performers have fundamentally redesigned workflows, compared with one-quarter of other respondents | [McKinsey, 2026](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai) |
 | Central data and platforms; empowered but connected innovation | Large companies tend to centralise risk and data governance and use hybrid models for tech talent and adoption; Gartner names centres of excellence, communities of practice and platform teams as the three key structures | [McKinsey, 2025](https://www.mckinsey.com/~/media/mckinsey/business%20functions/quantumblack/our%20insights/the%20state%20of%20ai/2025/the-state-of-ai-how-organizations-are-rewiring-to-capture-value_final.pdf); [Gartner, 2026](https://www.gartner.com/en/documents/7352330) |
 | The wall decides efficiency | “AI value is an operating model challenge, not a technology challenge”; MIT found about 95% of enterprise gen-AI pilots show no measurable P&L impact, partly due to misalignment with day-to-day operations | [Gartner](https://www.gartner.com/en/articles/operating-model-alignment-driving-ai-value); [MIT NANDA, 2025](https://campustechnology.com/articles/2025/08/26/mit-report-most-organizations-see-no-business-return-on-gen-ai-investments.aspx) |
 | People and culture are the bulk | BCG’s 10-20-70 rule: 10% algorithms, 20% technology and data, 70% people, organisation and processes | [BCG, 2026](https://www.bcg.com/publications/2026/the-formula-for-agentic-ai-value) |

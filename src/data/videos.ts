@@ -175,6 +175,19 @@ export const VIDEOS: Video[] = [
     date: '2026-12-19', duration: '3:50', youtube: 'PEZw4frg3Sw',
   },
   {
+    id: 'bytedance-reorg-en', series: 'ai-in-practice', lang: 'en',
+    title: "AI transformation: step one isn't buying tools. What ByteDance's reorganisation shows",
+    date: '2026-12-28', duration: '3:51', youtube: 'BNmPZ8-WfzI',
+    article: '/writing/capability-platforms-bytedance-reorganisation/',
+  },
+  {
+    id: 'bytedance-reorg-zh', series: 'ai-in-practice', lang: 'zh',
+    title: '字节跳动为什么动了自己的组织？AI 转型第一步，不是买工具',
+    titleEn: "AI transformation: step one isn't buying tools. What ByteDance's reorganisation shows",
+    date: '2026-12-28', duration: '3:22', youtube: 'lbCa3DkZbjg',
+    article: '/zh/writing/capability-platforms-bytedance-reorganisation/',
+  },
+  {
     id: 'ai-six-percent', series: 'ai-in-practice', lang: 'en',
     title: 'Same AI, different results: what the 6% of companies making money do differently',
     date: '2026-12-14', duration: '9:12', youtube: 'CtLrQqcTVSA',

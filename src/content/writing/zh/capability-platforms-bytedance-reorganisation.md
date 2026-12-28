@@ -7,6 +7,8 @@ pillar: ai-transformation
 tags: [AI 转型, 组织设计, 字节跳动, TikTok, 运营模式, 能力平台, 初步研究]
 image: /images/capability-platform-zh.jpg
 translationKey: capability-platforms-bytedance-reorganisation
+video: "https://www.youtube.com/watch?v=lbCa3DkZbjg"
+videoTitle: "字节跳动为什么动了自己的组织？AI 转型第一步，不是买工具"
 related: [ai-six-percent-what-they-do-right, working-with-ai-58-companies]
 faq:
   - q: "字节跳动 2026 年 12 月的组织调整改了什么？"
@@ -30,6 +32,8 @@ sources:
     url: "https://www.yicai.com/news/103097489.html"
   - name: "Microsoft：Introducing CoreAI – Platform and Tools"
     url: "https://blogs.microsoft.com/blog/2025/01/13/introducing-core-ai-platform-and-tools/"
+  - name: "McKinsey：The state of AI in 2026，2026 年 8 月"
+    url: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai"
   - name: "McKinsey：The state of AI，2025 年 3 月"
     url: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-how-organizations-are-rewiring-to-capture-value"
   - name: "BCG：The formula for agentic AI value（10-20-70）"
@@ -158,9 +162,9 @@ AI 正在让大公司从“围绕业务线建技术”，转向“围绕核心�
 
 | 观点 | 佐证 | 来源 |
 |---|---|---|
-| vision 和领导力是起点 | CEO 亲自监督 AI 治理，是与生成式 AI 利润影响相关性最高的因素之一，在大公司中影响最大；但只有 28% 的公司由 CEO 负责 | [McKinsey, 2025](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-how-organizations-are-rewiring-to-capture-value) |
+| vision 和领导力是起点 | 约 6% 的受访者属于 AI 领先者，把公司至少 5% 的息税前利润归功于 AI；他们表示高层领导切实投入 AI 的可能性，是其他受访者的两倍 | [McKinsey, 2026](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai) |
 | 业务方向第一 | AI 领先者聚焦少数重点方向和核心业务流程；转型应由业务主导 | [BCG, 2024](https://web-assets.bcg.com/a5/37/be4ddf26420e95aa7107a35aae8d/bcg-wheres-the-value-in-ai.pdf)；[BCG, 2025](https://www.bcg.com/publications/2025/agents-accelerate-next-wave-of-ai-value-creation) |
-| 重设流程，而不是叠加工具 | 在测试的 25 个组织属性中，重新设计工作流程对利润影响最大；只有 21% 的公司做到了 | [McKinsey, 2025](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-how-organizations-are-rewiring-to-capture-value) |
+| 重设流程，而不是叠加工具 | 近四分之三的 AI 领先者从根本上重新设计了工作流程，其他受访者中只有四分之一 | [McKinsey, 2026](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai) |
 | 数据平台集中，创新放权但横向连接 | 大公司对风险与数据治理多采用集中模式，对技术人才和推广多采用混合模式；Gartner 把卓越中心、实践社群和平台团队列为三种关键结构 | [McKinsey, 2025](https://www.mckinsey.com/~/media/mckinsey/business%20functions/quantumblack/our%20insights/the%20state%20of%20ai/2025/the-state-of-ai-how-organizations-are-rewiring-to-capture-value_final.pdf)；[Gartner, 2026](https://www.gartner.com/en/documents/7352330) |
 | 技术与业务之间的墙决定效率 | “AI 的价值是运营模式的挑战，不是技术的挑战”；MIT 发现约 95% 的企业生成式 AI 试点没有可衡量的损益影响，原因之一是与日常运营脱节 | [Gartner](https://www.gartner.com/en/articles/operating-model-alignment-driving-ai-value)；[MIT NANDA, 2025](https://campustechnology.com/articles/2025/08/26/mit-report-most-organizations-see-no-business-return-on-gen-ai-investments.aspx) |
 | 人和文化是大头 | BCG 的 10-20-70 法则：算法 10%，技术与数据 20%，人、组织与流程 70% | [BCG, 2026](https://www.bcg.com/publications/2026/the-formula-for-agentic-ai-value) |

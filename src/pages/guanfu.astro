@@ -1,0 +1,237 @@
+---
+import Base from '../layouts/Base.astro';
+import { TOPICS, CITIES } from '../lib/guanfu/text.js';
+const app = {
+  '@context': 'https://schema.org', '@type': 'WebApplication', name: '观复三问 · Guanfu Sanwen', url: 'https://taotao.se/guanfu/',
+  applicationCategory: 'LifestyleApplication', operatingSystem: 'Any', isAccessibleForFree: true, inLanguage: ['zh-Hans', 'en'],
+  author: { '@id': 'https://taotao.se/#person' },
+};
+---
+<Base lang="zh" title="观复三问 · Three questions, one line of the Tao" exactTitle description="选一件事，回答三个问题，起一卦，看看自己在哪个位置，再读一句《道德经》。免费，不用注册，内容只留在你的浏览器里。BaZi, the I Ching and the Tao Te Ching, free and in your browser." jsonld={[app]}>
+  <div class="gf wrap" id="gf">
+    <header class="gf-head">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 12a48 48 0 1 1-34 14" pathLength="100" /></svg>
+      <h1>观复三问</h1>
+      <p class="say">万物并作，吾以观复。<small>All things rise together, and I watch them return.</small></p>
+      <p>选一件心里放不下的事，回答三个问题，起一卦，看看自己现在在哪个位置。<small>Pick one thing on your mind, answer three questions, cast a hexagram, and see where you stand.</small></p>
+    </header>
+
+    <form id="f" novalidate>
+      <section class="st">
+        <h2><b>一</b>你想问什么？<small>What is it about?</small></h2>
+        <div class="chips" role="radiogroup" aria-label="想问什么 Topic">
+          {TOPICS.map(([k, zh, en], i) => (
+            <label><input type="radio" name="topic" value={k} checked={i === 1} /><span>{zh}<small>{en}</small></span></label>
+          ))}
+        </div>
+      </section>
+
+      <section class="st">
+        <h2><b>二</b>你的出生信息<small>Your birth details. Asking about your child? Still use your own.</small></h2>
+        <div class="grid">
+          <label class="fl"><span>出生日期（阳历）<small>Date, Gregorian</small></span><input type="date" id="date" min="1920-01-01" required /></label>
+          <label class="fl"><span>出生时间<small>Local clock time</small></span><input type="time" id="time" /></label>
+          <label class="fl"><span>出生地<small>Place, or the nearest city</small></span>
+            <select id="city">{CITIES.map(([g, cs]) => <optgroup label={g}>{cs.map(([n, l, tz]) => <option value={`${l}|${tz}`}>{n}</option>)}</optgroup>)}</select></label>
+          <fieldset class="fl"><legend>性别<small>Sex, used to order the ten-year cycles</small></legend>
+            <div class="seg"><label><input type="radio" name="sex" value="女" checked /><span>女 F</span></label><label><input type="radio" name="sex" value="男" /><span>男 M</span></label></div></fieldset>
+        </div>
+        <label class="ck"><input type="checkbox" id="nohour" /> <span>不知道出生时间 <small>I don’t know the time</small></span></label>
+        <p class="hint">这些内容只在你的浏览器里计算，不会上传，也不会保存。<small>Everything is worked out in your browser. Nothing is uploaded or stored.</small></p>
+      </section>
+
+      <section class="st">
+        <h2><b>三</b>三个问题<small>Three questions</small></h2>
+        <label class="fl"><span id="q1"></span><textarea id="a1" rows="2" maxlength="300"></textarea></label>
+        <label class="fl"><span id="q2"></span><textarea id="a2" rows="2" maxlength="300"></textarea></label>
+        <fieldset class="fl" id="bq"><legend>这三年里，哪一年变动最大？<small>Which of these years changed your life most?</small></legend><div class="seg" id="yrs"></div></fieldset>
+      </section>
+      <p class="err" id="err" role="alert"></p>
+
+      <section class="st cast">
+        <h2><b>四</b>起卦<small>Cast the coins</small></h2>
+        <p>心里想着这件事，点六次。一件事只起一次。<small>Hold the question in mind and tap six times. One question, one cast.</small></p>
+        <div class="casting"><div class="coins" id="coins" aria-hidden="true"><i></i><i></i><i></i></div><div class="hex" id="hex" aria-hidden="true"></div></div>
+        <button type="button" class="go" id="toss"><span id="tl">掷第 1 次</span><small id="te">Toss 1 of 6</small></button>
+      </section>
+    </form>
+
+    <section class="res" id="res" hidden tabindex="-1" aria-live="polite"></section>
+
+    <aside class="know">
+      <h2>请先知道<small>Please know</small></h2>
+      <p>八字和六爻没有可靠的科学证据。把它当作一面镜子，不要用它代替判断。这里不荐股，也不测健康、寿命和官司。<small>There is no reliable scientific evidence for BaZi or the I Ching. Use this as a mirror and make your own decisions. No stock tips, and no readings on health, lifespan or lawsuits.</small></p>
+      <p>心里很难受的时候，请先找信任的人或专业人士聊聊。<small>If you are going through something very hard, please talk to someone you trust or a professional first.</small></p>
+      <p>给会用 AI 助手的人：完整的技能在 <a href="https://github.com/majanys/guanfu-sanwen">GitHub · guanfu-sanwen</a>。<small>The full skill for AI assistants is on GitHub.</small></p>
+    </aside>
+  </div>
+</Base>
+
+<script>
+  import { chart, cast, toss, verse } from '../lib/guanfu/engine.js';
+  import { TOPICS, STATE_EN, verseEn } from '../lib/guanfu/text.js';
+  const $ = (id: string) => document.getElementById(id) as any;
+  const esc = (s: unknown) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const val = (n: string) => (document.querySelector(`input[name=${n}]:checked`) as HTMLInputElement)?.value;
+  const now = new Date(), NOW = now.getFullYear();
+  $('date').max = now.toISOString().slice(0, 10);
+  let coins: number[] = [], C: any = null, busy = false;
+
+  const topic = () => TOPICS.find((t: any) => t[0] === val('topic')) as any;
+  function questions() { const t = topic(); [['q1', 3], ['q2', 4]].forEach(([id, i]: any) => { $(id).innerHTML = `${esc(t[i][0])}<small>${esc(t[i][1])}</small>`; }); }
+  function calc() {
+    C = null; const d = $('date').value, nh = $('nohour').checked, tm = $('time').value; $('time').disabled = nh;
+    if (!d || (!nh && !tm)) return blind();
+    const [y, m, dd] = d.split('-').map(Number), [lon, tz] = $('city').value.split('|');
+    if (y < 1920 || new Date(d) > now) return blind();
+    const [h, mi] = nh ? [null, 0] : tm.split(':').map(Number);
+    C = chart({ y, m, d: dd, h, mi, sex: val('sex'), lon: +lon, tz, now: NOW } as any); blind();
+  }
+  let shown = '';
+  function blind() {
+    const ys = C?.blind?.years ?? [], key = ys.join(); if (key === shown && key) return; shown = key;
+    $('yrs').innerHTML = ys.length ? ys.map((y: number) => `<label><input type="radio" name="by" value="${y}"><span>${y}</span></label>`).join('') : `<em>${C ? '年纪还轻，这一题跳过。<small>You are young enough to skip this one.</small>' : '先填好出生信息，这里会出现三个年份。<small>Fill in your birth details and three years will appear.</small>'}</em>`;
+  }
+  const line = (v: number | undefined) => v === undefined ? '<s class="none"></s>' : `<s class="${v % 2 ? 'yang' : 'yin'}${v === 6 || v === 9 ? ' mv' : ''}"></s>`;
+  const hex = () => { $('hex').innerHTML = [5, 4, 3, 2, 1, 0].map((i) => line(coins[i])).join(''); };
+  function label() { const n = coins.length; $('tl').textContent = n < 6 ? `掷第 ${n + 1} 次` : '重新开始'; $('te').textContent = n < 6 ? `Toss ${n + 1} of 6` : 'Start over'; }
+  function fail(m: string, e: string, el: string) { $('err').innerHTML = `${m}<small>${e}</small>`; $(el).focus(); $('err').scrollIntoView({ block: 'center' }); }
+
+  $('toss').addEventListener('click', () => {
+    if (busy) return;
+    if (coins.length === 6) { coins = []; $('res').hidden = true; hex(); label(); $('gf').scrollIntoView(); return; }
+    calc(); $('err').textContent = '';
+    if (!C) return fail('请先填出生日期和时间；不知道时间就勾选“不知道”。', 'Please fill in your birth date and time, or tick “I don’t know”.', 'date');
+    if (!coins.length && !$('a1').value.trim()) return fail('先回答第一个问题，一两句就行。', 'Please answer the first question. A sentence is enough.', 'a1');
+    busy = true; const t = toss(), el = $('coins'); el.classList.remove('spin'); void el.offsetWidth; el.classList.add('spin');
+    [...el.children].forEach((c: any, i) => { c.className = t[i] === 3 ? 'h' : 't'; });
+    setTimeout(() => { coins.push(t.reduce((a: number, b: number) => a + b, 0)); hex(); label(); busy = false; if (coins.length === 6) show(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 480);
+  });
+
+  function show() {
+    const d = new Date(), at = { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), h: d.getHours(), mi: d.getMinutes() };
+    const t = topic(), g: any = cast(t[0], coins, at), v: any = verse(g.states, g.coins), en: any = (STATE_EN as any)[v.state.k], by = val('by'), hit = by && C.blind ? +by === C.blind.pick : null;
+    const foc = g.focus.map((x: any) => x.at ? `${x.y}在第 ${x.at.join('、')} 爻` : `${x.y}没有出现（${x.hide.join('、')}）`).join('；');
+    const pr = prompt(t, g, v, by, at);
+    $('res').innerHTML = `
+      <div class="verse"><p class="where">你现在的位置：<b>${v.state.k}</b><small>Where you are now: ${en[0]}</small></p>
+        <blockquote>${esc(v.q.原文)}。</blockquote><p class="src">《道德经》${v.q.篇章}<small>${esc(verseEn(v.q.原文))} <i>Tao Te Ching</i></small></p>
+        <p>${esc(v.q.白话)}</p><p class="mis">别误读：${esc(v.q.勿误读)}</p></div>
+      <div class="two"><div><h3>心态<small>Mindset</small></h3><p>${esc(v.state.心态)}。<small>${en[1]}</small></p></div><div><h3>可以做的一步<small>One step</small></h3><p>${esc(v.state.方向)}。<small>${en[2]}</small></p></div></div>
+      ${hit === null ? '' : `<p class="bl">${hit ? `你选的 ${by} 年，和命盘选的一样。不过瞎猜也有三分之一的机会，说中一次不算证明。<small>You and the chart both picked ${by}. A guess would match one time in three, so this proves little.</small>` : `你选了 ${by} 年，命盘选的是 ${C.blind.pick} 年，没有对上。命盘的部分，请少信几分。<small>You picked ${by}; the chart picked ${C.blind.pick}. It missed, so give the chart less weight.</small>`}</p>`}
+      <div class="ask"><h3>想听详细解读？<small>Want the full reading?</small></h3><p>点复制，粘贴到豆包、DeepSeek、ChatGPT、Claude 等任何一个 AI 里。里面有你的出生信息和回答，发给谁由你决定。<small>Copy this and paste it into any AI chat. It contains your birth details and answers, so you choose who sees it.</small></p>
+        <div class="btns"><button type="button" class="go" data-l="zh">复制，请 AI 用中文解读</button><button type="button" class="go alt" data-l="en">Copy for a reading in English</button></div><p id="ok" role="status"></p><textarea id="raw" readonly hidden rows="8" aria-label="要复制的内容 Text to copy"></textarea></div>
+      <details><summary>看卦象和八字<small>See the hexagram and chart</small></summary>
+        <p><b>${g.name}${g.to ? ` → ${g.to}` : '（无动爻）'}</b> · ${g.pal} · 月建${g.mz} · 日辰${g.dg} · 旬空${g.kong}</p><p>${foc}。处境依据：${g.states.map((s: any) => `${s.k}（${s.why}）`).join('；')}</p>
+        <div class="tw"><table><tbody>${[...g.lines].reverse().map((l: any) => `<tr><td>${line(+g.coins[l.n - 1])}</td><td>${l.qin} ${l.gz}</td><td>${l.sy}</td><td>${l.mv ? '→ ' + l.mv : ''}</td></tr>`).join('')}</tbody></table></div>
+        <p class="pil">${Object.entries(C.P).map(([n, p]: any) => `<span><small>${n}柱</small><b>${p}</b><small>${C.shi[n]}</small></span>`).join('')}</p>
+        ${C.warn.map((w: string) => `<p class="hint">${w}</p>`).join('')}
+        <div class="tw"><table><tbody>${C.years.map((y: any) => `<tr><td>${y.y}</td><td>${y.gz}</td><td>${y.g}、${y.z}</td><td>${y.hit.join('；') || '没有明显触发'}</td></tr>`).join('')}</tbody></table></div></details>`;
+    $('res').hidden = false; $('res').focus({ preventScroll: true }); $('res').scrollIntoView({ behavior: 'smooth' });
+    $('res').querySelectorAll('.btns button').forEach((b: any) => b.addEventListener('click', async () => {
+      const s = pr + (b.dataset.l === 'en' ? '\n\nPlease write the whole reading in plain English, and keep the Chinese original of the Tao Te Ching line beside its translation.' : '');
+      try { await navigator.clipboard.writeText(s); $('ok').innerHTML = '已复制，去 AI 里粘贴吧。<small>Copied. Now paste it into your AI chat.</small>'; }
+      catch { const r = $('raw'); r.hidden = false; r.value = s; r.focus(); r.select(); $('ok').innerHTML = '没能自动复制，请长按下面的文字复制。<small>Please copy the text below by hand.</small>'; }
+    }));
+  }
+
+  function prompt(t: any, g: any, v: any, by: string | undefined, at: any) {
+    const yrs = C.years.map((y: any) => `${y.y} ${y.gz}（${y.g}、${y.z}${y.dy ? `，大运${y.dy}` : ''}；${y.hit.join('、') || '无明显触发'}）`).join('\n');
+    return `请你当一位诚实、温和的解读者，根据下面已经算好的结果，帮我看这件事：${t[1]}。干支和卦象不要重算，直接使用。
+
+【我的情况】
+问：${t[3][0]}
+答：${$('a1').value.trim()}
+问：${t[4][0]}
+答：${$('a2').value.trim() || '没有回答'}
+${by && C.blind ? `盲测：我认为${by}年变动最大，命盘选的是${C.blind.pick}年（瞎猜有三分之一机会对上）` : '盲测：没有做'}
+
+【八字】${val('sex')}命，四柱 ${Object.values(C.P).join(' ')}${C.P.时 ? '' : '（时辰未知）'}，日主${C.day}
+十神：${Object.entries(C.shi).map(([n, x]) => `${n}干${x}`).join('，')}
+大运：${C.dys.map((x: any) => `${x.from}–${x.to} ${x.gz}`).join('，')}
+流年：
+${yrs}
+${C.warn.join('\n')}
+【六爻】${at.y}-${at.m}-${at.d} 起卦，铜钱自下而上 ${g.coins}，${g.name}${g.to ? `变${g.to}` : '，无动爻'}，${g.pal}，月建${g.mz}，日辰${g.dg}，旬空${g.kong}
+用神：${g.focus.map((x: any) => x.y + (x.at ? `在${x.at.join('、')}爻` : `伏藏（${x.hide.join('、')}）`)).join('；')}
+${[...g.lines].reverse().map((l: any) => `${l.n}爻 ${l.qin}${l.gz}${l.sy ? ' ' + l.sy : ''}${l.mv ? ' 动→' + l.mv : ''}；有利：${l.good.join('、') || '无'}；不利：${l.bad.join('、') || '无'}`).join('\n')}
+处境：${g.states.map((s: any) => s.k).join('、')}
+
+【选出的经文】《道德经》${v.q.篇章}：${v.q.原文}。注意：${v.q.勿误读}
+
+【请这样回答，一屏以内】
+1. 结论：一句话。把问题缩成一件到期能分出对错的事，给一个概率和日期。概率先只根据我的现实情况估计，命盘和卦合起来最多调整 5 个百分点。
+2. 现实怎么说，盘怎么说，卦怎么说，分开写。至少说出一条不利因素。
+3. 心法：为什么是这句经文，对应我现实里的哪件事。它是引申，不是预言。
+4. 平衡点：放下什么，守住什么，接下来一到三件具体的事。
+请记住：八字和六爻没有可靠的科学证据。不荐股，不测健康、寿命和官司，不替我的孩子或别人下定论，不说灾祸，不推销化解，也不要说“注定”或“一定会好”。如果我看起来很痛苦，先关心我，不要急着解卦。`;
+  }
+
+  document.querySelectorAll('input[name=topic]').forEach((e) => e.addEventListener('change', questions));
+  ['date', 'time', 'city', 'nohour'].forEach((i) => $(i).addEventListener('change', calc));
+  document.querySelectorAll('input[name=sex]').forEach((e) => e.addEventListener('change', calc));
+  questions(); calc(); hex(); label();
+</script>
+
+<style is:global>
+  .gf { max-width: 760px; padding-bottom: 72px; }
+  .gf small { display: block; font-size: 13px; line-height: 1.5; color: var(--muted); font-weight: 400; letter-spacing: 0; }
+  .gf-head { padding-block: clamp(36px, 7vw, 72px) 12px; position: relative; }
+  .gf-head h1 { font-size: clamp(44px, 11vw, 76px); margin-bottom: .3em; }
+  .gf-head .say { font-size: clamp(20px, 4.6vw, 26px); font-weight: 600; line-height: 1.5; }
+  .gf-head .say small { font-size: 15px; }
+  .ring { position: absolute; right: 0; top: clamp(24px, 5vw, 52px); width: clamp(84px, 22vw, 150px); fill: none; stroke: var(--sun-lo); stroke-width: 5; stroke-linecap: round; }
+  .ring path { stroke-dasharray: 100; animation: gfring 1.8s cubic-bezier(.3, .7, .2, 1) both; }
+  @keyframes gfring { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+  .gf .st, .gf .know { border-top: 1px solid var(--rule); padding: 32px 0 28px; }
+  .gf h2 { margin: 0 0 18px; font-size: 24px; line-height: 1.35; }
+  .gf h2 b { color: var(--accent); margin-right: .5em; }
+  .gf h3 { margin: 0 0 6px; line-height: 1.4; font-size: 19px; }
+  .gf fieldset { border: 0; padding: 0; margin: 0; }
+  .gf .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; }
+  .gf .chips input, .gf .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .gf .chips label, .gf .seg label { position: relative; cursor: pointer; }
+  .gf .chips span, .gf .seg span { display: block; height: 100%; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; font-weight: 600; line-height: 1.5; }
+  .gf .chips input:checked + span, .gf .seg input:checked + span { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--bg)); box-shadow: inset 0 0 0 1px var(--accent); }
+  .gf input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .gf .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
+  .gf .fl { display: block; margin-bottom: 18px; }
+  .gf .grid .fl { margin: 0; }
+  .gf .fl > span, .gf legend { display: block; font-weight: 600; margin-bottom: 8px; line-height: 1.6; padding: 0; }
+  .gf input[type=date], .gf input[type=time], .gf select, .gf textarea { width: 100%; font: inherit; font-size: 17px; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 11px 12px; min-height: 50px; -webkit-appearance: none; appearance: none; }
+  .gf input:disabled { opacity: .45; }
+  .gf .seg { display: flex; gap: 10px; flex-wrap: wrap; }
+  .gf .seg label { flex: 1; } .gf .seg span { text-align: center; } .gf .seg em { font-style: normal; color: var(--muted); }
+  .gf .ck { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0; } .gf .ck input { width: 20px; height: 20px; margin-top: 6px; accent-color: var(--accent); }
+  .gf .hint, .gf .mis { font-size: 15px; color: var(--muted); }
+  .gf .err { color: var(--seal); font-weight: 600; } .gf .err:empty { display: none; }
+  .gf .casting { display: flex; align-items: center; justify-content: space-around; gap: 24px; min-height: 190px; padding: 12px 0 24px; }
+  .gf .coins { display: flex; gap: 12px; }
+  .gf .coins i { width: 52px; height: 52px; border-radius: 50%; border: 4px solid var(--gold); display: grid; place-items: center; }
+  .gf .coins i::after { content: ''; width: 14px; height: 14px; border: 3px solid var(--gold); }
+  .gf .coins i.h { background: color-mix(in srgb, var(--gold) 45%, transparent); }
+  .gf .coins.spin i { animation: gfspin .48s linear; }
+  @keyframes gfspin { to { transform: rotateX(720deg); } }
+  .gf .hex { width: 120px; display: grid; gap: 11px; }
+  .gf s { display: block; height: 11px; width: 100%; min-width: 64px; text-decoration: none; background: var(--ink); border-radius: 2px; }
+  .gf s.yin { background: linear-gradient(90deg, var(--ink) 42%, transparent 42% 58%, var(--ink) 58%); }
+  .gf s.mv { filter: none; background-color: var(--sun-lo); } .gf s.yin.mv { background: linear-gradient(90deg, var(--sun-lo) 42%, transparent 42% 58%, var(--sun-lo) 58%); }
+  .gf s.none { background: var(--rule); }
+  .gf .go { display: block; width: 100%; font: inherit; font-weight: 700; font-size: 18px; color: var(--bg); background: var(--accent); border: 0; border-radius: 8px; padding: 13px 18px; cursor: pointer; min-height: 54px; }
+  .gf .go small { color: inherit; } .gf .go.alt { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); font-size: 16px; }
+  .gf .go:hover { filter: brightness(1.08); }
+  .gf .res { outline: none; padding: 8px 0 32px; scroll-margin-top: 76px; }
+  .gf .verse { background: linear-gradient(180deg, var(--sea-top), var(--sea-low)); color: #f2f5ee; border-radius: 12px; padding: clamp(26px, 6vw, 48px); }
+  .gf .verse small, .gf .verse .mis { color: #c4d4ca; } .gf .verse .where b { font-size: 1.25em; color: #f9b98f; }
+  .gf .verse blockquote { margin: 22px 0 12px; font-size: clamp(27px, 6.6vw, 42px); font-weight: 800; line-height: 1.45; text-wrap: balance; }
+  .gf .verse .src small { font-size: 16px; margin-top: 4px; } .gf .verse p:last-child { margin: 0; }
+  .gf .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 30px 0 14px; }
+  .gf .bl { border-left: 3px solid var(--accent); padding-left: 16px; }
+  .gf .ask { background: var(--panel); border-radius: 12px; padding: 24px; margin: 22px 0; }
+  .gf .btns { display: grid; gap: 10px; } .gf #ok { margin: 12px 0 0; font-weight: 600; } .gf #ok:empty { display: none; }
+  .gf summary { cursor: pointer; font-weight: 700; padding: 10px 0; } .gf summary small { display: inline; margin-left: 8px; }
+  .gf .tw { overflow-x: auto; } .gf table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 8px 0 20px; } .gf td:not(:last-child) { white-space: nowrap; } .gf td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule); }
+  .gf .pil { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; } .gf .pil b { font-size: 26px; line-height: 1.4; }
+  @media (max-width: 560px) { .gf .grid, .gf .two { grid-template-columns: minmax(0, 1fr); } .gf .chips { grid-template-columns: 1fr 1fr; } .gf .coins { gap: 8px; } .gf .coins i { width: 44px; height: 44px; } .gf .hex { width: 100px; } }
+  @media (prefers-reduced-motion: reduce) { .ring path, .gf .coins.spin i { animation: none; } }
+</style>

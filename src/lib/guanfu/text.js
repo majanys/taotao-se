@@ -1,17 +1,35 @@
-// 题目、三问、地点与英文对照
-export const TOPICS = [
-  ['流年', '流年运势', 'The year ahead', ['现在最想改变的一件事是什么？', 'What do you most want to change right now?'], ['明年哪件事已经定了、不能动？', 'What is already fixed for next year?']],
-  ['工作', '事业工作', 'Work and career', ['最近三个月，工作上走到哪一步了？（投了多少、面试几次，或最近的变动）', 'Where are you now? Applications, interviews, or recent changes at work'], ['地点、级别、薪资，哪一项绝对不让？', 'Place, level or pay: which one will you not give up?']],
-  ['财运', '财运', 'Money', ['现在的钱主要从哪里来，过去一年是增是减？（不用写金额）', 'Where does your money come from, and is it going up or down? No amounts needed'], ['最大的漏钱处是什么？', 'Where does it leak most?']],
-  ['投资', '投资心态', 'Investing habits', ['这笔钱几年内会用到？', 'When will you need this money?'], ['亏多少，你会睡不着？', 'How big a loss would keep you awake?']],
-  ['感情', '感情婚姻', 'Love', ['现在是单身、刚认识、稳定，还是正在疏远？', 'Single, just met, steady, or drifting apart?'], ['你最不能让步的是什么？', 'What can you not compromise on?']],
-  ['方向', '适合做什么', 'What suits me', ['最近一次忘了时间的事是什么？', 'What last made you lose track of time?'], ['别人愿意付钱请你做什么？', 'What would people pay you to do?']],
-  ['副业创业', '副业创业', 'Side business', ['已经有几个真正付过钱的客户？', 'How many people have actually paid you?'], ['每周能稳定投入几小时，最多能亏多少？', 'How many hours a week, and how much can you afford to lose?']],
-  ['IP', '做 IP', 'Personal brand', ['过去 30 天发了几条，哪条最好？', 'How many posts in the last 30 days, and which did best?'], ['哪个题目你能连续讲半年？', 'What could you talk about for six months?']],
-  ['孩子工作', '孩子的工作', 'My grown child’s work', ['孩子现在卡在哪一步？', 'Where is your child stuck?'], ['孩子自己想要什么？这是他的话，还是你的猜测？', 'What does your child want? Their words, or your guess?']],
-  ['孩子感情', '孩子的感情', 'My grown child’s love life', ['是孩子在烦恼，还是你在担心？', 'Is your child troubled, or are you worried?'], ['孩子希望你参与到什么程度？', 'How involved does your child want you to be?']],
-  ['学业', '学业考试', 'Studies', ['最近两次成绩或进度，离目标差多少？', 'How far are you from your goal?'], ['每周真正可用的学习时间有多少？', 'How many real study hours do you have a week?']],
+// 重心、三问、地点与英文对照
+// 重心：不限制问什么，只确认这件事最牵动你的是哪一头（决定取哪一爻作用神）
+// [key, 中文, English, 猜测用的关键词, 问实 [中文, English]]
+const FACT = ['关于这件事，最近真正发生了什么？只写事实，不写担心。', 'What has actually happened lately? Facts only, no worries.'];
+export const FOCUS = [
+  ['self', '我自己', 'Myself', /出去玩|旅行|出行|搬|减肥|习惯|迷茫|\b(travel|trip|move|myself)\b/gi, FACT],
+  ['love', '伴侣，喜欢的人', 'A partner, or someone I like', /男朋友|女朋友|男友|女友|老公|老婆|丈夫|妻子|对象|伴侣|结婚|离婚|分手|复合|前任|感情|恋爱|喜欢的人|喜欢我|爱我|相亲|桃花|正缘|\b(husband|wife|boyfriend|girlfriend|partner|marry|marriage|divorce|relationship|love)\b/gi, ['最近一次让你心里一动或一沉，是对方做了什么？只写做了什么，不写猜测。', 'What did they last do that lifted or sank your heart? What they did, not what you guess.']],
+  ['child', '孩子，晚辈', 'A child', /孩子|儿子|女儿|娃|宝宝|孙子|孙女|侄|外甥|猫|狗|宠物|\b(son|daughter|child|children|kid|kids|baby|cat|dog)\b/gi, ['这件事，孩子自己是怎么说的？写原话。没问过，就写“没问过”。', 'What does the child say about it, in their own words? If you haven’t asked, write that.']],
+  ['elder', '父母，长辈', 'Parents or elders', /妈|爸|父母|父亲|母亲|爷爷|奶奶|外公|外婆|姥|公公|婆婆|岳|老人|长辈|\b(mother|father|mom|mum|dad|parents?|grandm\w+|grandf\w+)\b/gi, ['他们自己是怎么说的？写原话。没问过，就写“没问过”。', 'What do they say about it, in their own words? If you haven’t asked, write that.']],
+  ['friend', '朋友，同事，兄弟姐妹', 'Friends, colleagues, siblings', /朋友|同事|闺蜜|兄弟|姐妹|哥哥|弟弟|姐姐|妹妹|合伙人|室友|同学|\b(friends?|colleagues?|brother|sister|roommate)\b/gi, FACT],
+  ['money', '钱，东西', 'Money or things', /钱|财|投资|理财|股票|基金|生意|副业|客户|收入|欠|还款|丢|找回|买|卖|赚|亏|开店|\b(money|invest\w*|stocks?|income|debt|lost|buy|sell|business|customers?)\b/gi, ['这件事最多亏掉多少，你还睡得着？', 'How much could you lose on this and still sleep at night?']],
+  ['work', '工作，名分', 'Work or position', /工作|面试|录用|offer|跳槽|升职|裁员|离职|辞职|老板|上司|领导|简历|事业|职位|公司|转行|项目|找到活|\b(job|work|career|interview|promotion|boss|quit|hired|company)\b/gi, ['这件事现在走到哪一步了？只写事实，不写担心。', 'How far has it got? Facts only, no worries.']],
+  ['paper', '房子，合同，考试', 'Home, papers, exams', /房|合同|考试|考上|考研|签证|论文|学校|录取|证书|执照|文件|手续|装修|租|\b(house|flat|apartment|contract|exams?|visa|thesis|school|degree|licen[cs]e)\b/gi, ['现在手里已经有什么，还缺哪一样？', 'What do you already have, and what is still missing?']],
+  ['unsure', '说不清', 'Hard to say', null, FACT],
 ];
+/** 猜重心：命中最多的胜出，一样多时看谁先出现；都没有就当是问自己 */
+export function guess(q) {
+  let best = 'self', score = 0, first = 1e9;
+  for (const [k, , , re] of FOCUS) { if (!re) continue; const m = [...q.matchAll(re)]; if (m.length && (m.length > score || (m.length === score && m[0].index < first))) { best = k; score = m.length; first = m[0].index; } }
+  return best;
+}
+export const CRISIS = /自杀|自尽|轻生|不想活|活不下去|活着没意思|不如死|想死(?!你|我了)|去死|结束生命|结束自己|自残|割腕|跳楼|\b(suicid\w*|kill myself|killing myself|end my life|want to die|don.?t want to (live|be alive)|self.?harm|hurt myself)\b/i;
+export const CARE = [
+  [/癌|肿瘤|手术|生病|得病|病情|治好|化疗|怀孕|流产|寿命|去世|能活|抑郁|住院|确诊|\b(cancer|tumou?r|surgery|illness|disease|pregnan\w*|diagnos\w*|how long .* live)\b/i, '这件事跟身体有关。卦不能判断病情，请以医生的话为准。这句话只陪你把心安下来。', 'This is about health. A hexagram can’t judge an illness, so please go by what your doctor says. Take this line only as company.', '这件事涉及健康：不要判断病情、疗效、寿命或怀孕结果，请我去问医生，只谈心态和怎样照顾好自己。'],
+  [/官司|起诉|诉讼|判刑|坐牢|开庭|仲裁|被告|\b(lawsuit|court|sued?|trial|prison)\b/i, '这件事跟官司有关。卦不能预测判决，请听律师的意见。', 'This is a legal matter. A hexagram can’t predict a ruling, so please ask a lawyer.', '这件事涉及官司：不要预测判决，请我去问律师，只谈心态和准备。'],
+  [/股票|基金|炒股|币|期货|抄底|加仓|彩票|\b(stocks?|shares|crypto|bitcoin|lottery)\b/i, '这里不判断买卖和涨跌。你可以借这句话，看看自己是不是太急。', 'No calls on buying or prices here. Use the line to check whether you are in too much of a hurry.', '这件事涉及投资：不要给买卖标的、时点或仓位，不预测涨跌，只谈心态、节奏和能承受的损失。'],
+];
+export const HOLD = [
+  ['心里只留这一件事。', 'Keep only this one thing in mind.'], ['把问题再默念一遍。', 'Say the question to yourself again.'], ['别的念头来了，让它过去。', 'If another thought comes, let it pass.'],
+  ['慢一点，不用赶。', 'Slowly. There is no rush.'], ['想着这件事里的你自己。', 'Think of yourself in this.'], ['最后一次，默念你的问题。', 'The last one. Say your question once more.'],
+];
+export const AIS = [['豆包', 'https://www.doubao.com/chat/'], ['Kimi', 'https://www.kimi.com/'], ['千问', 'https://www.qianwen.com/'], ['智谱清言', 'https://chatglm.cn/'], ['DeepSeek', 'https://chat.deepseek.com/'], ['ChatGPT', 'https://chatgpt.com/'], ['Claude', 'https://claude.ai/new'], ['Gemini', 'https://gemini.google.com/app']];
 export const CITIES = [
   ['中国 China', [['北京 Beijing', 116.4], ['上海 Shanghai', 121.47], ['天津 Tianjin', 117.2], ['重庆 Chongqing', 106.55], ['石家庄 Shijiazhuang', 114.51], ['太原 Taiyuan', 112.55], ['阳泉 Yangquan', 113.58], ['大同 Datong', 113.3], ['呼和浩特 Hohhot', 111.75], ['沈阳 Shenyang', 123.43], ['大连 Dalian', 121.61], ['长春 Changchun', 125.32], ['哈尔滨 Harbin', 126.53], ['南京 Nanjing', 118.8], ['苏州 Suzhou', 120.58], ['杭州 Hangzhou', 120.16], ['宁波 Ningbo', 121.55], ['温州 Wenzhou', 120.7], ['合肥 Hefei', 117.23], ['福州 Fuzhou', 119.3], ['厦门 Xiamen', 118.09], ['南昌 Nanchang', 115.86], ['济南 Jinan', 117.0], ['青岛 Qingdao', 120.38], ['烟台 Yantai', 121.45], ['郑州 Zhengzhou', 113.62], ['洛阳 Luoyang', 112.45], ['武汉 Wuhan', 114.3], ['长沙 Changsha', 112.94], ['广州 Guangzhou', 113.26], ['深圳 Shenzhen', 114.06], ['南宁 Nanning', 108.37], ['桂林 Guilin', 110.29], ['海口 Haikou', 110.33], ['成都 Chengdu', 104.07], ['贵阳 Guiyang', 106.63], ['昆明 Kunming', 102.83], ['拉萨 Lhasa', 91.14], ['西安 Xi’an', 108.94], ['兰州 Lanzhou', 103.83], ['西宁 Xining', 101.78], ['银川 Yinchuan', 106.23], ['乌鲁木齐 Ürümqi', 87.62]].map(([n, l]) => [n, l, 'Asia/Shanghai'])],
   ['港澳台 Hong Kong, Macau, Taiwan', [['香港 Hong Kong', 114.17, 'Asia/Hong_Kong'], ['澳门 Macau', 113.54, 'Asia/Macau'], ['台北 Taipei', 121.56, 'Asia/Taipei'], ['高雄 Kaohsiung', 120.3, 'Asia/Taipei']]],

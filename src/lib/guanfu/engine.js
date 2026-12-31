@@ -80,7 +80,9 @@ const gname = (b) => NAMES[R[b.slice(3)]].split(' ')[ORD.indexOf(R[b.slice(0, 3)
 const qin = (pe, e) => ['兄弟', '子孙', '妻财', '官鬼', '父母'][mod(CYC.indexOf(e) - CYC.indexOf(pe), 5)];
 const rel = (s, d) => ['同气', '生', '克', '被克', '被生'][mod(CYC.indexOf(WZ[d]) - CYC.indexOf(WZ[s]), 5)];
 const JIN = new Set(['寅卯', '巳午', '申酉', '亥子', '丑辰', '辰未', '未戌', '戌丑']);
-export const YONG = { 流年: ['世'], 工作: ['官鬼'], 副业创业: ['妻财', '子孙'], 财运: ['妻财'], 投资: ['妻财'], 方向: ['世', '官鬼'], IP: ['子孙', '妻财'], 感情: ['应'], 孩子工作: ['子孙'], 孩子感情: ['子孙'], 学业: ['父母'] };
+export const YONG = { 流年: ['世'], 工作: ['官鬼'], 副业创业: ['妻财', '子孙'], 财运: ['妻财'], 投资: ['妻财'], 方向: ['世', '官鬼'], IP: ['子孙', '妻财'], 感情: ['应'], 孩子工作: ['子孙'], 孩子感情: ['子孙'], 学业: ['父母'],
+  // 网页版：不按题目分类，只看这件事落在哪种关系上；说不清就看世爻
+  self: ['世'], love: ['应'], child: ['子孙'], elder: ['父母'], friend: ['兄弟'], money: ['妻财'], work: ['官鬼'], paper: ['父母'], unsure: ['世'] };
 export const toss = () => { const a = crypto.getRandomValues(new Uint8Array(3)); return [...a].map((x) => 2 + (x & 1)); };
 /** coins: 六个 6–9，自下而上；at: {y,m,d,h,mi} 当地时间 */
 export function cast(topic, coins, at) {
